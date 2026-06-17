@@ -1,0 +1,2507 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coffeo — Kopi Pilihan & Sangrai Mandiri Kustom</title>
+    
+    <!-- Google Fonts: Inter and Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="src/assets/images/fav.png" type="image/x-icon">
+    <!-- Tailwind CSS Play CDN (Enables instant local double-click running from ZIP files) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration & Custom Theme Extending -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              espresso: {
+                DEFAULT: '#1E110C',
+                light: '#2E1B15',
+                warm: '#3D251D',
+              },
+              sand: {
+                DEFAULT: '#FCFAF5',
+                dark: '#F3ECE0',
+                cream: '#F9F4EB',
+              },
+              terracotta: {
+                DEFAULT: '#BF6A4B',
+                hover: '#A35336',
+                light: '#F5E6E0',
+              },
+              gold: {
+                DEFAULT: '#C99E75',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Space Grotesk', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            animation: {
+              'ticker': 'ticker 24s linear infinite',
+              'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
+              'fade-in': 'fadeIn 0.5s ease-out forwards',
+              'slide-up': 'slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'scale-up': 'scaleUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards'
+            },
+            keyframes: {
+              ticker: {
+                '0%': { transform: 'translateX(0)' },
+                '100%': { transform: 'translateX(-100%)' }
+              },
+              'pulse-glow': {
+                '0%, 100%': { opacity: 0.25, transform: 'scale(1)' },
+                '50%': { opacity: 0.6, transform: 'scale(1.05)' }
+              },
+              fadeIn: {
+                '0%': { opacity: 0, transform: 'translateY(10px)' },
+                '100%': { opacity: 1, transform: 'translateY(0)' }
+              },
+              slideUp: {
+                '0%': { opacity: 0, transform: 'translateY(30px)' },
+                '100%': { opacity: 1, transform: 'translateY(0)' }
+              },
+              scaleUp: {
+                '0%': { opacity: 0, transform: 'scale(0.95)' },
+                '100%': { opacity: 1, transform: 'scale(1)' }
+              }
+            }
+          }
+        },
+        plugins: []
+      }
+    </script>
+
+    <style type="text/css">
+      /* Custom fine-tuning for layout scrolling and styling rules */
+      .init-animate {
+        opacity: 0;
+        transform: translateY(2rem);
+        transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      
+      .scrollbar-none::-webkit-scrollbar {
+        display: none;
+      }
+      .scrollbar-none {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      
+      /* Subtle dark back-mesh grid effect */
+      .bg-mesh-grid {
+        background-image: 
+          radial-gradient(rgba(191, 106, 75, 0.04) 1.5px, transparent 1.5px), 
+          radial-gradient(rgba(30, 17, 12, 0.02) 1px, transparent 1px);
+        background-size: 24px 24px, 12px 12px;
+      }
+
+      /* Animated selection styles */
+      ::selection {
+        background-color: #BF6A4B;
+        color: #FCFAF5;
+      }
+
+      /* Custom button gradient shine */
+      .shine-btn-hover {
+        position: relative;
+        overflow: hidden;
+      }
+      .shine-btn-hover::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -60%;
+        width: 30%;
+        height: 200%;
+        background: rgba(255, 255, 255, 0.16);
+        transform: rotate(30deg);
+        transition: transform 0.6s ease;
+      }
+      .shine-btn-hover:hover::after {
+        transform: translate(300%, -10%);
+      }
+    </style>
+  </head>
+  
+  <body class="bg-sand text-espresso font-sans antialiased overflow-x-hidden selection:bg-terracotta selection:text-sand bg-mesh-grid overflow-hidden">
+
+    <!-- PRELOADER INTRO SCREEN (Premium & Keren) -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-[#1E110C] flex flex-col items-center justify-center transition-all duration-[800ms] ease-in-out">
+      <!-- Radiance backing glow -->
+      <div class="absolute w-80 h-80 rounded-full bg-terracotta/20 blur-3xl animate-pulse"></div>
+      
+      <div class="relative flex flex-col items-center space-y-6 text-center select-none p-4">
+        <!-- Logo Icon container with animation -->
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-sand flex items-center justify-center p-2.5 shadow-2xl border border-white/10 animate-bounce">
+          <svg class="w-10 h-10 sm:w-12 sm:h-12 text-[#1E110C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10C22 7 19 2 12 2zm-2 15c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm4-4c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm1-4c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z" />
+          </svg>
+        </div>
+        
+        <div class="space-y-2">
+          <!-- Text with tracking tracking uppercase -->
+          <h1 class="font-display font-black text-3xl sm:text-4xl text-sand tracking-[0.4em] uppercase mr-[-0.4em]">
+            COFFEO
+          </h1>
+          <span class="block text-[8px] sm:text-[10px] font-mono tracking-[0.3em] uppercase text-terracotta font-black mr-[-0.3em]">
+            SPECIALTY COFFEE LAB
+          </span>
+        </div>
+
+        <!-- Progress bar container -->
+        <div class="w-48 h-1 bg-white/10 rounded-full overflow-hidden mt-4">
+          <div id="preloader-bar" class="w-0 h-full bg-terracotta rounded-full transition-all duration-[1000ms] ease-out" style="width: 0%;"></div>
+        </div>
+
+        <p id="preloader-status" class="text-[9px] font-mono text-sand/40 uppercase tracking-widest mt-2 animate-pulse">
+          Menyambung ke Lab Kopi...
+        </p>
+      </div>
+    </div>
+
+    <!-- Flying Toast Notification -->
+    <div id="toast-notice" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 bg-espresso text-sand px-7 py-4 rounded-full flex items-center space-x-3.5 shadow-2xl border border-white/10 pointer-events-none opacity-0 translate-y-6 scale-95 transition-all duration-300 ease-out">
+      <div class="w-2.5 h-2.5 rounded-full bg-terracotta animate-pulse"></div>
+      <span id="toast-text" class="font-display font-medium text-xs tracking-widest uppercase">Produk ditambahkan ke keranjang!</span>
+    </div>
+
+    <!-- FLOATING BLURRED NAVBAR (Asymmetric, Premium Modern Minimalist) -->
+    <div class="fixed top-4 left-0 right-0 z-40 px-3 sm:px-6 lg:px-8">
+      <nav class="max-w-7xl mx-auto rounded-3xl bg-sand/85 backdrop-blur-md border border-espresso/5 shadow-lg shadow-espresso/[0.03] transition-all duration-300">
+        <div class="px-3 min-[375px]:px-5 sm:px-8 flex justify-between items-center h-16 sm:h-20">
+          
+          <!-- Asymmetric Left Brand Mark -->
+          <button id="nav-logo-btn" class="flex items-center space-x-1.5 sm:space-x-3 cursor-pointer group focus:outline-none min-w-0 shrink-0">
+            <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-2xl bg-espresso flex items-center justify-center p-1.5 transition-all duration-500 group-hover:rotate-[15deg] group-hover:bg-terracotta shadow-md shrink-0">
+              <svg class="w-4.5 h-4.5 sm:w-6 sm:h-6 text-sand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10C22 7 19 2 12 2zm-2 15c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm4-4c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm1-4c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z" />
+              </svg>
+            </div>
+            <div class="flex flex-col text-left min-w-0 shrink">
+              <span class="font-display font-black text-xs min-[360px]:text-sm sm:text-2xl tracking-wider sm:tracking-widest text-espresso uppercase leading-none truncate pr-1">
+                COFFEO
+              </span>
+              <span class="text-[6.5px] sm:text-[8px] font-mono tracking-wider sm:tracking-widest uppercase text-terracotta font-bold leading-none mt-1 truncate">
+                laboratorium kopi
+              </span>
+            </div>
+          </button>
+
+          <!-- Middle Links (Asymmetrically Aligned) -->
+          <div class="hidden lg:flex items-center space-x-2">
+            <button data-scroll="customizer-section" class="font-display font-extrabold text-espresso/70 hover:text-terracotta hover:bg-espresso/5 px-5 py-3 rounded-2xl text-xs tracking-widest uppercase transition-all duration-200 cursor-pointer active:scale-95">
+              Lab Sangrai
+            </button>
+            <button data-scroll="products-section" class="font-display font-extrabold text-[#2E1B15] hover:text-terracotta hover:bg-espresso/5 px-5 py-3 rounded-2xl text-xs tracking-widest uppercase transition-all duration-200 cursor-pointer active:scale-95">
+              Katalog Produk
+            </button>
+            <button data-scroll="bento-section" class="font-display font-extrabold text-espresso/70 hover:text-terracotta hover:bg-espresso/5 px-5 py-3 rounded-2xl text-xs tracking-widest uppercase transition-all duration-200 cursor-pointer active:scale-95">
+              Proses Kami
+            </button>
+            <button data-scroll="specials-section" class="font-display font-extrabold text-espresso/70 hover:text-terracotta hover:bg-espresso/5 px-5 py-3 rounded-2xl text-xs tracking-widest uppercase transition-all duration-200 cursor-pointer active:scale-95">
+              Promo Akhir Pekan
+            </button>
+          </div>          <!-- Right Controls: Settings, Shopping Cart trigger, ambient audio toggle -->
+          <div class="flex items-center space-x-1 sm:space-x-3.5 shrink-0">
+            
+
+            <!-- Wishlist indicator -->
+            <button onclick="toggleFavoritesDrawer(true)" class="inline-flex relative p-2.5 sm:px-3.5 sm:py-3 text-espresso/70 hover:text-terracotta hover:bg-espresso/5 rounded-2xl transition-all cursor-pointer" title="Daftar Keinginan">
+              <svg class="w-5 h-5 sm:w-[20px] sm:h-[20px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.31a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+              <span id="favorites-badge" class="absolute top-0.5 right-0.5 w-5 h-5 bg-terracotta text-sand rounded-xl text-[9px] font-mono font-bold flex items-center justify-center opacity-0 scale-75 transition-all">
+                0
+              </span>
+            </button>
+
+            <!-- Basket Drawer trigger - compact padding on mobile for flawless layout -->
+            <button id="cart-trigger-btn" class="relative p-2.5 sm:px-6 sm:py-4 bg-espresso hover:bg-terracotta text-sand rounded-2xl transition-all duration-300 shadow-md transform hover:scale-[1.03] cursor-pointer" title="Keranjang Belanja">
+              <div class="flex items-center space-x-1.5 sm:space-x-2">
+                <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span class="text-[9px] sm:text-xs font-display font-black tracking-widest hidden sm:inline uppercase">KERANJANG</span>
+              </div>
+              <span id="cart-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 bg-terracotta text-sand rounded-full text-[10px] font-mono font-black flex items-center justify-center border-2 border-sand opacity-0 scale-75 transition-all">
+                0
+              </span>
+            </button>
+
+            <!-- Mobile menu icon (Always wellaligned and clean) -->
+            <button id="mobile-menu-toggle" class="p-2 text-espresso hover:bg-espresso/5 rounded-xl lg:hidden cursor-pointer focus:outline-none">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+
+          </div>
+        </div>
+
+      </nav>
+    </div>
+
+    <!-- HERO SECTION (Asymmetric Dual-Toned Modern Layout) -->
+    <section class="relative pt-24 sm:pt-32 pb-16 lg:py-40 bg-sand overflow-hidden">
+      <!-- Background Abstract Elements to look extremely clean & premium -->
+      <div class="absolute top-1/4 -right-12 w-80 h-80 rounded-full bg-terracotta/5 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-10 left-12 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Dual panel layout: left rich layout text, right clean artistic coffee display -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          <!-- Copy Column -->
+          <div class="lg:col-span-7 space-y-8 text-left">
+            <div class="space-y-4 init-animate opacity-0 translate-y-12">
+              <span class="inline-flex items-center px-4 py-2 rounded-full bg-terracotta/10 text-terracotta text-[10px] font-mono tracking-widest uppercase font-bold">
+                🔥 DISANGRAI SESUAI PESANAN, DIKIRIM SETIAP HARI
+              </span>
+              <!-- Giant typographic statement -->
+              <h1 class="font-display font-black text-5xl sm:text-7xl lg:text-[5.4rem] text-espresso tracking-tight leading-[1.05] sm:leading-[1.1]">
+                INGIN KOPI <br />
+                <span class="text-terracotta">SEGAR?</span>
+              </h1>
+            </div>
+
+            <!-- Interative 'Mood Brewer' quick theme toggle switches -->
+            <div class="p-6 rounded-3xl bg-sand-cream border border-espresso/5 shadow-sm max-w-lg space-y-4 init-animate opacity-0 translate-y-12">
+              <div class="flex justify-between items-center">
+                <span class="text-[9px] font-mono font-bold tracking-widest text-espresso/50 uppercase">Pratinjau Seduhan Instan:</span>
+                <span id="mood-label" class="text-xs font-sans font-bold text-terracotta">Espresso Mantap</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 sm:gap-3">
+                <button id="hero-btn-coffee" onclick="changeHeroMood('coffee', 'Espresso Mantap', 'murni, mantap, intens')" class="mood-btn px-1 min-[375px]:px-2.5 sm:px-6 py-3.5 sm:py-4 bg-espresso text-sand rounded-xl font-display text-[8px] min-[360px]:text-[10px] sm:text-[11px] font-extrabold tracking-normal sm:tracking-wider uppercase transition-all duration-300 transform active:scale-95 shadow-md cursor-pointer">
+                  ☕ ESPRESSO
+                </button>
+                <button id="hero-btn-latte" onclick="changeHeroMood('latte', 'Latte Lembut', 'creamy, manis kental, beraroma')" class="mood-btn px-1 min-[375px]:px-2.5 sm:px-6 py-3.5 sm:py-4 bg-sand-dark text-espresso rounded-xl font-display text-[8px] min-[360px]:text-[10px] sm:text-[11px] font-extrabold tracking-normal sm:tracking-wider uppercase transition-all duration-300 transform active:scale-95 shadow-sm cursor-pointer hover:bg-sand-dark/80">
+                  🥛 LATTE
+                </button>
+                <button id="hero-btn-sack" onclick="changeHeroMood('sack', 'Biji Kopi Microlot', 'karakter perkebunan, manis ceri alami')" class="mood-btn px-1 min-[375px]:px-2.5 sm:px-6 py-3.5 sm:py-4 bg-sand-dark text-espresso rounded-xl font-display text-[8px] min-[360px]:text-[10px] sm:text-[11px] font-extrabold tracking-normal sm:tracking-wider uppercase transition-all duration-300 transform active:scale-95 shadow-sm cursor-pointer hover:bg-sand-dark/80">
+                  🌱 MICROLOT
+                </button>
+              </div>
+            </div>
+
+            <!-- CTA pills -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3.5 sm:space-y-0 sm:space-x-4 init-animate opacity-0 translate-y-12">
+              <button data-scroll="customizer-section" class="shine-btn-hover flex justify-center items-center space-x-2.5 px-10 py-5 bg-espresso hover:bg-terracotta text-sand font-display font-extrabold text-xs tracking-widest uppercase rounded-2xl shadow-xl hover:shadow-terracotta/25 transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer">
+                <span>RANCANG PROFIL SANGRAI ANDA</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+              
+              <button data-scroll="products-section" class="px-9 py-5 bg-transparent hover:bg-espresso/5 text-espresso border border-espresso/15 font-display font-extrabold text-xs tracking-widest uppercase rounded-2xl transition-all duration-300 cursor-pointer">
+                LIHAT KATALOG
+              </button>
+            </div>
+
+            <!-- Authentic stats without overlay details -->
+            <div class="pt-8 grid grid-cols-3 gap-3 sm:gap-6 border-t border-espresso/10 init-animate opacity-0 translate-y-12">
+              <div class="whitespace-nowrap min-w-0">
+                <span class="block text-[8px] font-mono tracking-widest text-espresso/40 uppercase font-black">Kebun Kemitraan</span>
+                <span class="block font-display font-extrabold text-sm min-[360px]:text-base min-[400px]:text-lg sm:text-3xl text-espresso whitespace-nowrap">14+ Kebun</span>
+              </div>
+              <div class="whitespace-nowrap min-w-0">
+                <span class="block text-[8px] font-mono tracking-widest text-espresso/40 uppercase font-black">Rating Rata-rata</span>
+                <span class="block font-display font-extrabold text-sm min-[360px]:text-base min-[400px]:text-lg sm:text-3xl text-espresso whitespace-nowrap">4.96 ★</span>
+              </div>
+              <div class="whitespace-nowrap min-w-0">
+                <span class="block text-[8px] font-mono tracking-widest text-espresso/40 uppercase font-black">Akurasi Sangrai</span>
+                <span class="block font-display font-extrabold text-sm min-[360px]:text-base min-[400px]:text-lg sm:text-3xl text-espresso whitespace-nowrap">99.8%</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Asymmetric Right Art Display Column (Perfectly custom, curved frames) -->
+          <div class="lg:col-span-5 relative flex justify-center items-center">
+            
+            <!-- Unique Curved Graphic frame shape, completely non-identical to typical layouts -->
+            <div class="relative w-80 h-80 sm:w-96 sm:h-96 md:w-[420px] md:h-[420px] rounded-bl-[8rem] rounded-tr-[8rem] rounded-tl-3xl rounded-br-3xl bg-sand-dark border border-espresso/5 flex items-center justify-center p-4 transition-all duration-500 hover:rotate-1 hover:shadow-2xl init-animate opacity-0 translate-y-12">
+              
+              <!-- Core Graphic backplane -->
+              <div class="absolute inset-4 rounded-bl-[7rem] rounded-tr-[7rem] rounded-tl-2xl rounded-br-2xl border border-dashed border-espresso/15"></div>
+              
+              <!-- Floating Interactive Stickers -->
+              <div class="absolute -top-3 -left-3 rotate-[-8deg] bg-terracotta text-sand px-5 py-2.5 rounded-2xl shadow-xl z-20 border border-white/10 font-display font-black text-[10px] tracking-wider uppercase">
+                🏷️ DISANGRAI SEGAR
+              </div>
+
+              <!-- Main Hero Splash photo rendered inside an elegant viewport -->
+              <div class="relative w-full h-full rounded-bl-[6.5rem] rounded-tr-[6.5rem] rounded-tl-xl rounded-br-xl overflow-hidden shadow-2xl bg-espresso flex items-center justify-center">
+                <img
+                  id="hero-canvas-image"
+                  src="./src/assets/images/coffeo_hero_splash_1781670510110.jpg"
+                  alt="Specialty Coffeo Brew"
+                  class="w-full h-full object-cover transition-all duration-700 hover:scale-105"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+
+              <!-- Extra Interactive Spec Sticker -->
+              <div class="absolute -bottom-4 -right-4 bg-espresso text-sand py-3 px-5 rounded-3xl shadow-xl border border-white/5 text-right space-y-1 rotate-3">
+                <span class="block text-[8px] font-mono tracking-widest uppercase text-terracotta font-black">SUHU SANGRAI</span>
+                <span class="block font-display font-black text-sm tracking-wide">208°C PROSES</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HORIZONTAL METRIC TICKER (Clean custom look) -->
+    <div class="relative w-full bg-espresso py-4 border-y border-white/5 overflow-hidden select-none z-10 shadow-lg">
+      <div class="flex whitespace-nowrap overflow-hidden">
+        <div class="animate-ticker flex justify-around min-w-full items-center shrink-0">
+          <div class="flex items-center space-x-6 mx-8 shrink-0">
+            <span class="font-display font-black text-sm sm:text-base text-sand tracking-widest uppercase opacity-90 whitespace-nowrap">COFFEO LAB</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta block shrink-0"></span>
+          </div>
+          <div class="flex items-center space-x-6 mx-8 shrink-0">
+            <span class="font-display font-black text-sm sm:text-base text-sand tracking-widest uppercase opacity-90 whitespace-nowrap">BIJI KOPI SEGAR</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta block shrink-0"></span>
+          </div>
+          <div class="flex items-center space-x-6 mx-8 shrink-0">
+            <span class="font-display font-black text-sm sm:text-base text-sand tracking-widest uppercase opacity-90 whitespace-nowrap">SANGRAI MANDIRI SECARA INDIVIDUAL</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta block shrink-0"></span>
+          </div>
+          <div class="flex items-center space-x-6 mx-8 shrink-0">
+            <span class="font-display font-black text-sm sm:text-base text-sand tracking-widest uppercase opacity-90 whitespace-nowrap">KIRIM HARI YANG SAMA</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta block shrink-0"></span>
+          </div>
+          <div class="flex items-center space-x-6 mx-8 shrink-0">
+            <span class="font-display font-black text-sm sm:text-base text-sand tracking-widest uppercase opacity-90 whitespace-nowrap">MITRA PERDAGANGAN ADIL</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta block shrink-0"></span>
+          </div>
+        </div>
+        <div class="animate-ticker flex justify-around min-w-full items-center shrink-0" aria-hidden="true">
+          <div class="flex items-center space-x-6 mx-8 shrink-0">
+            <span class="font-display font-black text-sm sm:text-base text-sand tracking-widest uppercase opacity-90 whitespace-nowrap">COFFEO LAB</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta block shrink-0"></span>
+          </div>
+          <div class="flex items-center space-x-6 mx-8 shrink-0">
+            <span class="font-display font-black text-sm sm:text-base text-sand tracking-widest uppercase opacity-90 whitespace-nowrap">BIJI KOPI SEGAR</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta block shrink-0"></span>
+          </div>
+          <div class="flex items-center space-x-6 mx-8 shrink-0">
+            <span class="font-display font-black text-sm sm:text-base text-sand tracking-widest uppercase opacity-90 whitespace-nowrap">SANGRAI MANDIRI SECARA INDIVIDUAL</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta block shrink-0"></span>
+          </div>
+          <div class="flex items-center space-x-6 mx-8 shrink-0">
+            <span class="font-display font-black text-sm sm:text-base text-sand tracking-widest uppercase opacity-90 whitespace-nowrap">KIRIM HARI YANG SAMA</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta block shrink-0"></span>
+          </div>
+          <div class="flex items-center space-x-6 mx-8 shrink-0">
+            <span class="font-display font-black text-sm sm:text-base text-sand tracking-widest uppercase opacity-90 whitespace-nowrap">MITRA PERDAGANGAN ADIL</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta block shrink-0"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE ROAST CONFIGURATOR (A completely unique interactive workspace feature) -->
+    <section id="customizer-section" class="py-20 sm:py-28 bg-[#F4EDE4] border-b border-espresso/5 relative overflow-hidden">
+      <div class="absolute -top-12 -left-12 w-72 h-72 rounded-full bg-terracotta/5 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mx-auto text-center mb-16 space-y-3 sm:space-y-4">
+          <span class="font-mono text-[8px] sm:text-[9px] font-bold tracking-widest uppercase text-terracotta">MESIN LAB INTERAKTIF</span>
+          <h2 class="font-display font-black text-2xl min-[360px]:text-3xl sm:text-5xl text-espresso tracking-tight leading-tight">
+            Atur Profil Sangrai Kustom Anda
+          </h2>
+          <p class="font-sans text-espresso/70 text-sm sm:text-base max-w-xl mx-auto">
+            Pilih asal biji kopi, tentukan parameter secara real-time, dan dapatkan label kemasan kustom berisi kopi premium yang disangrai khusus untuk Anda.
+          </p>
+        </div>
+
+        <!-- Interactive split workstation grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch max-w-6xl mx-auto">
+          
+          <!-- Control Parameters column (Left) -->
+          <div class="lg:col-span-6 bg-sand p-6 sm:p-10 rounded-[2.5rem] border border-espresso/5 shadow-xl flex flex-col justify-between space-y-8">
+            
+            <!-- Step 1: Origin Selector -->
+            <div class="space-y-4">
+              <label class="block font-display font-extrabold text-xs tracking-widest uppercase text-espresso/80">
+                1. Pilih Asal Microlot
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button onclick="setCustomizerOrigin('Honduras', 165000, 'terracotta', 'Proses madu (Honey-processed), rasa manis nektar buah persik dengan keharuman bunga kompleks.')" id="origin-honduras-btn" class="origin-btn p-5 rounded-2xl border-2 border-terracotta bg-terracotta/5 text-espresso hover:border-terracotta hover:bg-terracotta/5 text-left space-y-2 cursor-pointer transition-all">
+                  <div class="flex justify-between items-center gap-1.5">
+                    <span class="font-display font-heavy text-xs min-[400px]:text-sm font-bold text-terracotta shrink-0">Honduras</span>
+                    <span class="font-mono text-[10px] min-[400px]:text-xs font-black whitespace-nowrap shrink-0">Rp 165k</span>
+                  </div>
+                  <span class="block text-[10px] text-espresso/60 leading-normal font-sans">Madu Bunga & Buah segar</span>
+                </button>
+                <button onclick="setCustomizerOrigin('Ethiopia', 180000, 'gold', 'Proses anaerobik natural alami. Citarasa beri liar, melati murni, dan keasaman sitrus segar.')" id="origin-ethiopia-btn" class="origin-btn p-5 rounded-2xl border border-espresso/10 bg-white text-espresso hover:border-terracotta hover:bg-terracotta/5 text-left space-y-2 cursor-pointer transition-all">
+                  <div class="flex justify-between items-center gap-1.5">
+                    <span class="font-display font-heavy text-xs min-[400px]:text-sm font-bold text-espresso shrink-0">Etiopia</span>
+                    <span class="font-mono text-[10px] min-[400px]:text-xs font-black whitespace-nowrap shrink-0">Rp 180k</span>
+                  </div>
+                  <span class="block text-[10px] text-espresso/60 leading-normal font-sans">Ceri Beri & Sitrus Segar</span>
+                </button>
+                <button onclick="setCustomizerOrigin('Colombia', 195000, 'espresso', 'Proses fermentasi barel tradisional. Sentuhan khas cokelat hitam intens & sensasi aroma rum.')" id="origin-colombia-btn" class="origin-btn p-5 rounded-2xl border border-espresso/10 bg-white text-espresso hover:border-terracotta hover:bg-terracotta/5 text-left space-y-2 cursor-pointer transition-all">
+                  <div class="flex justify-between items-center gap-1.5">
+                    <span class="font-display font-heavy text-xs min-[400px]:text-sm font-bold text-espresso shrink-0">Kolombia</span>
+                    <span class="font-mono text-[10px] min-[400px]:text-xs font-black whitespace-nowrap shrink-0">Rp 195k</span>
+                  </div>
+                  <span class="block text-[10px] text-espresso/60 leading-normal font-sans">Cokelat Fermentasi Rum</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Roast Level Selector -->
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <label class="block font-display font-extrabold text-xs tracking-widest uppercase text-espresso/80">
+                  2. Pilih Tingkat Sangrai
+                </label>
+                <span id="roast-setting-badge" class="font-mono text-xs font-bold text-terracotta bg-terracotta/10 px-3 py-1.5 rounded-lg uppercase">Sangrai Sedang (Medium)</span>
+              </div>
+              <input 
+                type="range" 
+                id="roast-slider" 
+                min="0" 
+                max="2" 
+                value="1" 
+                class="w-full h-2 bg-espresso/10 rounded-lg appearance-none cursor-pointer accent-terracotta"
+                oninput="setCustomizerRoast(this.value)"
+              />
+              <div class="flex justify-between text-[10px] font-mono tracking-wide text-espresso/40">
+                <span>RINGAN (Cerah & Asam Segar)</span>
+                <span>SEDANG (Manis & Seimbang)</span>
+                <span>GELAP (Tebal & Berasap)</span>
+              </div>
+            </div>
+
+            <!-- Step 3: Grind Type Selector -->
+            <div class="space-y-4">
+              <label class="block font-display font-extrabold text-xs tracking-widest uppercase text-espresso/80">
+                3. Pilih Ukuran Gilingan
+              </label>
+              <div class="grid grid-cols-3 gap-1.5 sm:gap-3">
+                <button onclick="setCustomizerGrind('Biji Utuh', 'whole')" id="grind-whole-btn" class="grind-btn py-3 sm:py-4 px-1 sm:px-6 rounded-2xl border-2 border-espresso bg-espresso text-sand transition-all text-center cursor-pointer font-display text-[9px] min-[360px]:text-[10px] sm:text-xs font-extrabold tracking-tight sm:tracking-wider uppercase line-clamp-2 md:line-clamp-none flex items-center justify-center min-h-[56px] sm:min-h-[64px]">
+                  Biji Utuh
+                </button>
+                <button onclick="setCustomizerGrind('Espresso', 'espresso')" id="grind-espresso-btn" class="grind-btn py-3 sm:py-4 px-1 sm:px-6 rounded-2xl border border-espresso/10 bg-white text-espresso transition-all text-center cursor-pointer font-display text-[9px] min-[360px]:text-[10px] sm:text-xs font-bold tracking-tight sm:tracking-wider uppercase line-clamp-2 md:line-clamp-none flex items-center justify-center min-h-[56px] sm:min-h-[64px]">
+                  Espresso
+                </button>
+                <button onclick="setCustomizerGrind('French Press', 'press')" id="grind-press-btn" class="grind-btn py-3 sm:py-4 px-1 sm:px-6 rounded-2xl border border-espresso/10 bg-white text-espresso transition-all text-center cursor-pointer font-display text-[9px] min-[360px]:text-[10px] sm:text-xs font-bold tracking-tight sm:tracking-wider uppercase line-clamp-2 md:line-clamp-none flex items-center justify-center min-h-[56px] sm:min-h-[64px]">
+                  Gilingan Kasar
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic price & Action row -->
+            <div class="pt-6 border-t border-espresso/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+              <div class="text-left">
+                <span class="block text-[8px] font-mono tracking-widest uppercase text-espresso/40 font-black">Estimasi harga per kemasan</span>
+                <span id="customizer-price" class="text-3xl font-mono font-black text-espresso whitespace-nowrap inline-block sm:inline">Rp 165.000</span>
+              </div>
+              <button onclick="addCustomBagToCart()" class="shine-btn-hover inline-flex items-center justify-center space-x-3 px-10 py-5 bg-terracotta hover:bg-terracotta-hover text-sand font-display font-extrabold text-xs tracking-widest uppercase rounded-2xl shadow-lg shadow-terracotta/20 transition-all duration-300 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>MASUKKAN DESAIN KUSTOM KE KERANJANG</span>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Dynamic Mockup Visualizer column (Right) -->
+          <div class="lg:col-span-6 rounded-[2.5rem] bg-amber-950 p-8 flex flex-col justify-between text-sand border border-white/5 shadow-2xl relative overflow-hidden">
+            
+            <!-- Radiant golden backing glow effect -->
+            <div id="mockup-radiance" class="absolute inset-x-0 top-1/4 h-80 rounded-full bg-terracotta/25 blur-3xl pointer-events-none transition-all duration-700"></div>
+
+            <div class="text-left space-y-1 relative z-10">
+              <span class="text-[8px] font-mono tracking-widest uppercase text-gold font-bold">PRATINJAU DESAIN KEMASAN</span>
+              <h3 id="mockup-title" class="font-display font-black text-xl text-sand tracking-wide">
+                KEMASAN SANGRAI HONDURAS
+              </h3>
+            </div>
+
+            <!-- SVG Container inside dynamic column -->
+            <div class="my-6 flex justify-center items-center relative min-h-[290px] z-10">
+              <div id="dynamic-bag-svg" class="w-48 h-64 sm:w-52 sm:h-72 transition-all duration-500 scale-100 hover:scale-[1.03]">
+                <!-- Default SVG bag rendered oninit -->
+              </div>
+            </div>
+
+            <!-- Parameters summary specs -->
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-left space-y-2 relative z-10">
+              <p id="mockup-desc" class="text-[11px] font-sans text-sand/70 leading-normal italic">
+                Proses madu (Honey-processed), rasa manis nektar buah persik dengan keharuman bunga kompleks.
+              </p>
+              
+              <div class="grid grid-cols-2 gap-4 pt-2 border-t border-white/5 text-[9px] font-mono">
+                <div>
+                  <span class="block text-white/40 uppercase">Jenis Gilingan</span>
+                  <span id="mockup-grind-text" class="block text-gold font-bold">Biji Utuh</span>
+                </div>
+                <div>
+                  <span class="block text-white/40 uppercase">Profil Sangrai</span>
+                  <span id="mockup-roast-text" class="block text-gold font-bold">Sedang 208°C</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PREMIUM RECENT PRODUCTS -->
+    <section id="products-section" class="py-24 bg-sand">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Headers -->
+        <div class="text-left flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-16">
+          <div class="space-y-2 sm:space-y-3 max-w-xl">
+            <span class="font-mono text-[8px] sm:text-[9px] font-bold tracking-widest uppercase text-terracotta">PILIHAN KOPI TERBAIK</span>
+            <h2 class="font-display font-black text-2xl min-[360px]:text-3xl sm:text-5xl text-espresso tracking-tight leading-tight">
+              Eksplorasi Produk Terbaru Kami
+            </h2>
+            <p class="font-sans text-[#2E1B15]/65 text-sm leading-relaxed">
+              Telusuri biji kopi impor khas kami, peralatan seduh kustom berkelas, dan kebutuhan seduh kopi harian berkualitas tinggi.
+            </p>
+          </div>
+
+          <div class="flex items-center space-x-3 shrink-0">
+            <span class="text-xs font-mono text-espresso/45">Geser untuk melihat</span>
+            <div class="w-12 h-[1px] bg-espresso/20"></div>
+          </div>
+        </div>
+
+        <!-- Recent Products Grid -->
+        <div id="recent-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Dynamically populated cards populated by JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- THE PROCESS ARCHITECTURE & ETHICS Showcase (Bento-Grid, Completely Custom & Unique) -->
+    <section id="bento-section" class="py-20 sm:py-28 bg-[#FCFAF5] border-t border-espresso/5 relative z-10 overflow-hidden">
+      <div id="bento-glow" class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Segment titles -->
+        <div class="max-w-3xl mx-auto text-center mb-16 space-y-3 sm:space-y-4">
+          <span class="font-mono text-[8px] sm:text-[9px] font-bold tracking-widest uppercase text-terracotta">STANDAR KUALITAS COFFEO</span>
+          <h2 class="font-display font-black text-2xl min-[360px]:text-3xl sm:text-5xl text-espresso tracking-tight leading-tight">
+            Mengapa Pengalaman Kami Berbeda?
+          </h2>
+          <p class="font-sans text-espresso/70 text-sm sm:text-base max-w-xl mx-auto">
+            Kami memperoleh biji kopi secara bertanggung jawab, menyangrainya langsung, mengemas dengan cerna, dan berkomunikasi dengan jujur. Tidak ada templat atau tiruan—hanya dedikasi desain murni.
+          </p>
+        </div>
+
+        <!-- Bento Layout Grid (W-2/3 & W-1/3 blocks for visual rhythm) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
+          
+          <!-- Bento Item 1: W-2/3 (The live roasting timer) -->
+          <div class="md:col-span-8 group rounded-[2.5rem] bg-espresso text-sand p-8 sm:p-10 flex flex-col justify-between space-y-8 relative overflow-hidden transition-all duration-300 hover:shadow-2xl">
+            <div class="absolute inset-0 bg-radial-gradient from-terracotta/10 to-transparent opacity-65 pointer-events-none"></div>
+            
+            <div class="flex justify-between items-start relative z-10">
+              <div class="space-y-1">
+                <span class="block text-[8px] font-mono tracking-widest uppercase text-gold font-bold">SANGRAI PROSES LANGSUNG</span>
+                <h3 class="font-display font-heavy text-2xl font-bold text-white tracking-wide">Kloter Sangrai Berikutnya Siap Dikirim</h3>
+              </div>
+              <div class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              </div>
+            </div>
+
+            <p class="font-sans text-sm text-sand/75 max-w-lg leading-relaxed relative z-10">
+              Untuk meminimalkan penurunan kesegaran aroma karena penyimpanan, master roaster kami memulai pemanggangan dalam kloter-kloter kecil sesuai antrean pesanan harian harian Anda. Setelah disangrai, kemasan kustom langsung disegel kedap udara dengan katup pelepas gas satu arah.
+            </p>
+
+            <!-- Dynamic real-time ticking clock -->
+            <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 relative z-10">
+              <div class="flex items-center space-x-3">
+                <div class="px-3 py-1.5 bg-white/5 rounded-xl border border-white/10 text-[10px] font-mono tracking-wider font-extrabold text-gold" id="mock-dispatch-batch-id">
+                  BAGIAN #RL-5509
+                </div>
+                <span class="text-xs font-sans text-sand/60">Pemanggang aktif saat ini</span>
+              </div>
+              <div class="flex items-baseline space-x-2">
+                <span class="text-[10px] font-mono tracking-wide text-white/45">Sesi sangrai & segel selesai:</span>
+                <span id="batch-timer" class="font-mono font-bold text-base sm:text-lg text-terracotta tracking-wider">04j 46m 12d</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Item 2: W-1/3 (Customer satisfaction metrics) -->
+          <div class="md:col-span-4 rounded-[2.5rem] bg-sand-dark border border-espresso/5 p-8 flex flex-col justify-between space-y-8 transition-all duration-300 hover:shadow-2xl">
+            <div class="space-y-3">
+              <span class="block text-[8px] font-mono tracking-widest uppercase text-terracotta font-black">SUDUT ULASAN</span>
+              <p class="font-sans text-xs text-espresso/75 leading-relaxed tracking-wide italic">
+                "Benar-benar mengubah cara saya membeli kopi. Aroma sangrai Honduras Honey yang tiba segar setelah penyangraian sungguh luar biasa segar. Kesempurnaan sejati."
+              </p>
+            </div>
+
+            <div class="flex items-center space-x-3.5">
+              <div class="w-10 h-10 rounded-full border border-espresso/10 p-0.5 bg-white">
+                <img
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
+                  alt="Customer Review"
+                  class="w-full h-full object-cover rounded-full"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="text-left">
+                <h4 class="font-display font-black text-xs text-espresso leading-none">Brooklyn Simmons</h4>
+                <span class="inline-block text-[9px] font-mono text-terracotta font-bold mt-1">Anggota Terverifikasi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Item 3: W-1/3 (Burlap packaging) -->
+          <div class="md:col-span-4 rounded-[2.5rem] bg-[#EAE2D5]/70 border border-espresso/5 p-8 flex flex-col justify-between space-y-6 transition-all duration-300 hover:shadow-2xl">
+            <div class="space-y-2">
+              <span class="block text-[8px] font-mono tracking-widest uppercase text-espresso/45 font-black">BAHAN PILIHAN</span>
+              <h3 class="font-display font-extrabold text-base text-espresso leading-tight">Karung Goni Artistik</h3>
+              <p class="text-[11px] font-sans text-espresso/70 leading-relaxed">
+                Kami memuat biji kopi hijau ke dalam karung goni serat alami yang ramah lingkungan untuk menjaga stabilitas kelembapan alami selama perjalanan dari perkebunan.
+              </p>
+            </div>
+
+            <!-- Beautiful thumbnail graphic -->
+            <div class="rounded-2xl border border-espresso/10 overflow-hidden h-36 relative">
+              <img
+                src="./src/assets/images/coffeo_bean_sack_1781670532385.jpg"
+                alt="Organic Coffeo Grains sack"
+                class="w-full h-full object-cover"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+
+          <!-- Bento Item 4: W-2/3 (Global Traceability Map/Ethics explanation) -->
+          <div class="md:col-span-8 rounded-[2.5rem] bg-sand p-8 sm:p-10 border border-espresso/5 flex flex-col justify-between space-y-8 transition-all duration-300 hover:shadow-2xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <span class="block text-[8px] font-mono tracking-widest uppercase text-terracotta font-bold">KOMITMEN ETIS</span>
+                <h3 class="font-display font-heavy text-xl font-bold text-espresso tracking-wide">Sistem Pembelian Langsung (Direct Trade)</h3>
+              </div>
+              <!-- Simulated tracking badge -->
+              <div class="px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-700 text-[10px] font-mono font-black tracking-widest uppercase flex items-center space-x-1 border border-emerald-500/15">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span>JALUR AMAN PERKEBUNAN</span>
+              </div>
+            </div>
+
+            <p class="font-sans text-xs sm:text-sm text-espresso/70 leading-relaxed">
+              Kami membayar mitra petani hingga 45% di atas standar harga perdagangan adil (Fair Trade), menjamin keberlangsungan varietas pusaka berkualitas tinggi dan kesejahteraan komunitas perkebunan lokal tanpa melalui distributor korporat atau perantara yang berlebihan.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-espresso/10 pt-6">
+              <div class="space-y-1">
+                <span class="block text-[8px] font-mono tracking-widest uppercase text-terracotta font-bold">HONDURAS</span>
+                <span class="block text-xs font-sans text-espresso/75">Hda. Las Flores farm</span>
+              </div>
+              <div class="space-y-1">
+                <span class="block text-[8px] font-mono tracking-widest uppercase text-terracotta font-bold">ETIOPIA</span>
+                <span class="block text-xs font-sans text-espresso/75">Mlcolot Chelbesa</span>
+              </div>
+              <div class="space-y-1">
+                <span class="block text-[8px] font-mono tracking-widest uppercase text-terracotta font-bold">KOLOMBIA</span>
+                <span class="block text-xs font-sans text-espresso/75">Perkebunan Finca El Paraiso</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- WEEKEND SPECIALS (TABBED CONTAINER) -->
+    <section id="specials-section" class="py-20 sm:py-28 bg-[#F3ECE0]/50 border-t border-espresso/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Headers -->
+        <div class="text-center max-w-xl mx-auto space-y-3 sm:space-y-4 mb-16">
+          <span class="font-mono text-[8px] sm:text-[9px] font-bold tracking-widest uppercase text-terracotta">PILIHAN SPESIAL UNIK</span>
+          <h2 class="font-display font-black text-2xl min-[360px]:text-3xl sm:text-5xl text-espresso tracking-tight leading-tight">
+            Produk Spesial Akhir Pekan
+          </h2>
+          <p class="font-sans text-sm text-espresso/65 leading-relaxed">
+            Temukan kopi kloter terbatas yang disangrai cepat akhir pekan ini dengan diskon instan hingga 20%. Diolah dengan proses kustom premium yang sama.
+          </p>
+        </div>
+
+        <!-- Tab selection -->
+        <div class="overflow-x-auto scrollbar-none mb-12 border-b border-espresso/10 max-w-full -mx-4 px-4 sm:mx-0 sm:px-0">
+          <div id="specials-tabs-container" class="flex sm:justify-center p-1 space-x-3 sm:space-x-8 whitespace-nowrap min-w-max pb-3">
+            <!-- Tabs are dynamic -->
+          </div>
+        </div>
+
+        <!-- Render specials listing -->
+        <div class="min-h-[400px]">
+          <div id="specials-products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-300">
+            <!-- Dynamically populated cards -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SPECIAL OFFER & NEWSLETTER REGISTRATION -->
+    <section class="py-16 bg-[#F4EDE4] relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Backdrop organic curved badge -->
+        <div class="relative rounded-[2.5rem] bg-espresso text-sand p-8 sm:p-12 lg:py-14 lg:px-16 flex flex-col md:flex-row items-center justify-between gap-10 overflow-hidden shadow-2xl">
+          <div class="absolute inset-0 bg-radial-gradient from-terracotta/20 to-transparent pointer-events-none"></div>
+
+          <!-- Topdown Latte cup graphic -->
+          <div class="flex-shrink-0 w-32 h-32 sm:w-40 sm:h-40 relative group z-10">
+            <div class="absolute inset-0 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+            <img
+              src="./src/assets/images/coffeo_latte_art_1781670551211.jpg"
+              alt="Heart Latte visual"
+              class="w-full h-full object-cover rounded-full border-2 border-white/20 transform rotate-[-4deg] group-hover:rotate-[6deg] transition-all duration-700 shadow-xl"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
+          <!-- Copy texts -->
+          <div class="flex-1 text-center md:text-left space-y-4 max-w-xl z-10">
+            <div class="space-y-1">
+              <span class="block text-[8px] font-mono tracking-widest uppercase text-terracotta font-black">KODE BERLANGGANAN</span>
+              <h2 class="font-display font-black text-2xl sm:text-4xl text-white tracking-tight">
+                Mendaftar Buletin & Dapatkan <span class="text-terracotta">DISKON 25%</span>
+              </h2>
+              <p class="font-sans text-xs sm:text-sm text-sand/70 leading-relaxed">
+                Masukkan email Anda untuk menerima informasi microlot mingguan dan dapatkan voucher potongan 25% untuk pemesanan custom perdana Anda.
+              </p>
+            </div>
+
+            <!-- Interactive validation form container -->
+            <div id="newsletter-form-container" class="pt-2">
+              <form id="newsletter-form" class="relative flex items-center bg-white/5 rounded-2xl p-1.5 border border-white/10 focus-within:ring-2 focus-within:ring-terracotta/35 max-w-md mx-auto md:mx-0">
+                <input
+                  type="email"
+                  id="newsletter-email-input"
+                  placeholder="nama@email.com"
+                  class="w-full bg-transparent pl-4 pr-3 py-2.5 text-sand placeholder-sand/40 text-xs focus:outline-none"
+                  required
+                />
+                <button
+                  type="submit"
+                  class="px-8 py-4 bg-terracotta hover:bg-terracotta-hover text-sand font-display font-extrabold text-[11px] tracking-wider uppercase rounded-xl transition-all duration-300 shrink-0 cursor-pointer"
+                >
+                  DAFTAR SEKARANG
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER NAVS AND SOCIALS -->
+    <footer id="about-section" class="bg-espresso text-sand pt-20 pb-12 border-t border-white/5 relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10 pb-16 border-b border-white/5 text-left">
+          
+          <div class="col-span-2 md:col-span-3 lg:col-span-2 space-y-4">
+            <div class="flex items-center space-x-3 cursor-pointer">
+              <div class="w-9 h-9 rounded-xl bg-sand flex items-center justify-center p-1.5 shadow-sm">
+                <svg class="w-5 h-5 text-espresso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10C22 7 19 2 12 2zm-2 15c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm4-4c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm1-4c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z" />
+                </svg>
+              </div>
+              <span class="font-display font-black text-xl tracking-widest text-[#FAF7F2] uppercase">
+                COFFEO
+              </span>
+            </div>
+            <p class="text-xs text-sand/60 leading-relaxed max-w-xs">
+              Biji kopi berkualitas tinggi single-origin, didapat secara etis dari perkebunan kecil, disangrai sesuai pesanan Anda, dan dikirimkan langsung ke alamat Anda.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <h4 class="font-display font-bold text-[10px] tracking-wider uppercase text-gold">Privasi</h4>
+            <ul class="space-y-2 text-xs text-sand/55">
+              <li><a href="#" class="hover:text-terracotta transition-colors">Terms of use</a></li>
+              <li><a href="#" class="hover:text-terracotta transition-colors">Privacy policy</a></li>
+              <li><a href="#" class="hover:text-terracotta transition-colors">Cookies settings</a></li>
+            </ul>
+          </div>
+
+          <div class="space-y-4">
+            <h4 class="font-display font-bold text-[10px] tracking-wider uppercase text-gold">Services</h4>
+            <ul class="space-y-2 text-xs text-sand/55">
+              <li><a href="#" class="hover:text-terracotta transition-colors">Roast Lab</a></li>
+              <li><a href="#" class="hover:text-terracotta transition-colors">Order Ahead</a></li>
+              <li><a href="#" class="hover:text-terracotta transition-colors">Barista Beans</a></li>
+            </ul>
+          </div>
+
+          <div class="space-y-4">
+            <h4 class="font-display font-bold text-[10px] tracking-wider uppercase text-gold">Story</h4>
+            <ul class="space-y-2 text-xs text-sand/55">
+              <li><a href="#" class="hover:text-terracotta transition-colors">Microfarms</a></li>
+              <li><a href="#" class="hover:text-terracotta transition-colors">Roasting Master</a></li>
+              <li><a href="#" class="hover:text-terracotta transition-colors">Carbon free story</a></li>
+            </ul>
+          </div>
+
+          <div class="space-y-4">
+            <h4 class="font-display font-bold text-[10px] tracking-wider uppercase text-gold">Contact</h4>
+            <ul class="space-y-2 text-xs text-sand/55">
+              <li><a href="#" class="hover:text-terracotta transition-colors">Support Lab</a></li>
+              <li><a href="#" class="hover:text-terracotta transition-colors">Wholesale Program</a></li>
+              <li><a href="#" class="hover:text-terracotta transition-colors">Careers</a></li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Copyright metrics -->
+        <div class="pt-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <span class="text-xs text-sand/45 font-mono">
+            Copyright © 2026 Coffeo Specialty Lab. All rights reserved.
+          </span>
+          
+          <div class="text-xs text-sand/45 font-mono flex items-center space-x-1.5">
+            <span>Designed meticulously in Specialty Lab</span>
+            <span class="text-terracotta animate-pulse">❤</span>
+            <span>Coffeo.io</span>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+    <!-- MOBILE ULTRA SIDEBAR & BACKDROP OVERLAY (Root positioned to prevent wrapping layout clipping) -->
+    <div id="mobile-sidebar-overlay" class="lg:hidden fixed inset-0 bg-[#0c0604]/80 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-all duration-300"></div>
+    <div id="mobile-sidebar" class="lg:hidden fixed inset-0 w-full h-[100dvh] min-h-screen bg-[#120a07] z-[51] shadow-2xl transform translate-x-full invisible transition-all duration-300 flex flex-col justify-between overflow-hidden">
+      
+      <!-- Aesthetic Ambient Glow inside Sidebar -->
+      <div class="absolute -top-12 -left-12 w-48 h-48 rounded-full bg-terracotta/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-12 -right-12 w-48 h-48 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+
+      <!-- Sidebar Header -->
+      <div class="p-6 border-b border-white/5 flex items-center justify-between relative z-10 bg-[#160d0a]/60 backdrop-blur-md">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-8 h-8 rounded-xl bg-terracotta flex items-center justify-center p-1.5 shadow-md shadow-terracotta/20">
+            <svg class="w-4 h-4 text-sand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10C22 7 19 2 12 2z" />
+            </svg>
+          </div>
+          <span class="font-display font-black text-sm tracking-widest text-[#F4EDE4] uppercase">COFFEO LAB</span>
+        </div>
+        <button id="mobile-sidebar-close" class="p-2.5 text-[#F4EDE4] hover:bg-white/10 rounded-xl cursor-pointer transition-all active:scale-95 duration-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Sidebar Content -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-8 text-left relative z-10 scrollbar-none bg-[#120a07]/40">
+        
+        <!-- Navigation Links -->
+        <div class="space-y-4">
+          <span class="block text-[9px] font-mono tracking-widest uppercase text-sand/35 font-black">Menu Navigasi</span>
+          
+          <!-- Link 1: Lab Sangrai -->
+          <button data-scroll="customizer-section" class="sidebar-link w-full text-left p-4 bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 rounded-[20px] transition-all duration-300 flex items-center space-x-4 cursor-pointer group hover:border-[#BF6A4B]/20">
+            <div class="w-10 h-10 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center shrink-0 group-hover:bg-terracotta group-hover:text-sand transition-all duration-300">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="block text-xs font-display font-black text-[#F4EDE4] uppercase tracking-wider group-hover:text-[#BF6A4B] transition-colors">LAB SANGRAI</span>
+              <span class="block text-[9px] font-mono text-sand/40 tracking-normal mt-0.5">Rancang kopi kustom impian Anda</span>
+            </div>
+          </button>
+
+          <!-- Link 2: Katalog Produk -->
+          <button data-scroll="products-section" class="sidebar-link w-full text-left p-4 bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 rounded-[20px] transition-all duration-300 flex items-center space-x-4 cursor-pointer group hover:border-[#BF6A4B]/20">
+            <div class="w-10 h-10 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center shrink-0 group-hover:bg-terracotta group-hover:text-sand transition-all duration-300">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="block text-xs font-display font-black text-[#F4EDE4] uppercase tracking-wider group-hover:text-[#BF6A4B] transition-colors">KATALOG PRODUK</span>
+              <span class="block text-[9px] font-mono text-sand/40 tracking-normal mt-0.5">Biji kopi pilihan & aksesoris terbaik</span>
+            </div>
+          </button>
+
+          <!-- Link 3: Proses Kami -->
+          <button data-scroll="bento-section" class="sidebar-link w-full text-left p-4 bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 rounded-[20px] transition-all duration-300 flex items-center space-x-4 cursor-pointer group hover:border-[#BF6A4B]/20">
+            <div class="w-10 h-10 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center shrink-0 group-hover:bg-terracotta group-hover:text-sand transition-all duration-300">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="block text-xs font-display font-black text-[#F4EDE4] uppercase tracking-wider group-hover:text-[#BF6A4B] transition-colors">PROSES KAMI</span>
+              <span class="block text-[9px] font-mono text-sand/40 tracking-normal mt-0.5">Metodologi & visi sangrai presisi</span>
+            </div>
+          </button>
+
+          <!-- Link 4: Promo Akhir Pekan -->
+          <button data-scroll="specials-section" class="sidebar-link w-full text-left p-4 bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 rounded-[20px] transition-all duration-300 flex items-center space-x-4 cursor-pointer group hover:border-[#BF6A4B]/20">
+            <div class="w-10 h-10 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center shrink-0 group-hover:bg-terracotta group-hover:text-sand transition-all duration-300">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5a2 2 0 10-2 2h2zm0 0h4l-1 3h-3m0-3h-4l1 3h3" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="block text-xs font-display font-black text-[#F4EDE4] uppercase tracking-wider group-hover:text-[#BF6A4B] transition-colors">PROMO AKHIR PEKAN</span>
+              <span class="block text-[9px] font-mono text-sand/40 tracking-normal mt-0.5">Penawaran waktu terbatas menarik</span>
+            </div>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- BASKET DRAWER PORTAL -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 bg-espresso/60 backdrop-blur-sm z-50 pointer-events-none opacity-0 transition-all duration-300"></div>
+
+    <div id="cart-drawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-sand shadow-2xl z-50 flex flex-col justify-between overflow-hidden translate-x-full transition-all duration-300 ease-in-out">
+      
+      <!-- Drawer Header -->
+      <div class="p-3 sm:p-6 border-b border-espresso/10 flex justify-between items-center bg-sand-cream">
+        <div class="flex items-center space-x-2 sm:space-x-2.5 min-w-0 flex-1">
+          <div class="w-8 h-8 rounded-xl bg-espresso flex items-center justify-center shrink-0 flex-none aspect-square">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-sand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+          </div>
+          <h2 class="font-display font-black text-[11px] min-[360px]:text-xs sm:text-lg text-espresso uppercase tracking-wide whitespace-nowrap">
+            Keranjang Belanja
+          </h2>
+          <span id="cart-drawer-count" class="text-[8px] sm:text-[10px] font-mono px-1.5 sm:px-2.5 py-0.5 sm:py-1 bg-sand-dark text-espresso/70 rounded-full font-black shrink-0 flex-none">
+            0 produk
+          </span>
+        </div>
+
+        <div class="flex items-center space-x-1 sm:space-x-2.5 shrink-0 ml-2">
+          <!-- Kosongkan Keranjang Button -->
+          <button id="cart-clear-btn" class="p-1.5 sm:p-2.5 rounded-xl text-espresso/45 hover:text-rose-500 hover:bg-rose-50 transition-all duration-300 cursor-pointer" title="Kosongkan Keranjang">
+            <svg class="w-[15px] h-[15px] sm:w-[18px] sm:h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+          <button id="cart-close-btn" class="p-1.5 sm:p-2.5 hover:bg-espresso/5 text-espresso rounded-xl transition-colors cursor-pointer" title="Tutup Keranjang">
+            <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick address & target configuration -->
+      <div id="cart-config-panel" class="hidden border-b border-espresso/15 bg-sand-dark transition-all duration-300">
+        <div class="p-5 space-y-3 text-left">
+          <h3 class="font-display font-extrabold text-[10px] text-espresso tracking-widest uppercase flex items-center space-x-1">
+            <span>📞 PENGATURAN WHATSAPP PENERIMA</span>
+          </h3>
+          <p class="text-[10px] text-espresso/60 leading-normal font-sans">
+            Masukkan nomor WhatsApp pengelola toko (lengkap dengan kode negara, contoh: +628123456789) agar rincian pesanan dari keranjang dikirimkan langsung ke nomor tersebut via tautan instan.
+          </p>
+          <input 
+            type="text" 
+            id="wa-phone-input" 
+            placeholder="+628123456789" 
+            class="w-full bg-sand rounded-xl px-4 py-2.5 text-xs text-espresso border border-espresso/10 focus:outline-none focus:ring-1 focus:ring-terracotta"
+          />
+        </div>
+      </div>
+
+      <!-- Scrollable Products list inside drawer -->
+      <div id="cart-items-scroller" class="flex-1 overflow-y-auto p-6 space-y-4 scrollbar-none">
+        <!-- Dynamic elements rendered inside JS -->
+      </div>
+
+      <!-- Basket calculations footer -->
+      <div id="cart-footer" class="p-6 bg-sand-cream border-t border-espresso/10 space-y-4 text-left hidden">
+        <div class="space-y-2">
+          
+          <div class="flex justify-between text-xs text-espresso/65 font-sans">
+            <span>Subtotal Keranjang</span>
+            <span id="invoice-subtotal" class="font-mono font-bold">Rp 0</span>
+          </div>
+
+          <div class="flex justify-between text-xs text-espresso/65 font-sans">
+            <span>Pajak Sangrai Spesial (10%)</span>
+            <span id="invoice-tax" class="font-mono font-bold">Rp 0</span>
+          </div>
+
+          <div class="flex justify-between text-sm text-espresso font-display font-black pt-2 border-t border-espresso/5">
+            <span>ESTIMASI TOTAL</span>
+            <span id="invoice-total" class="font-mono">Rp 0</span>
+          </div>
+
+        </div>
+
+        <!-- Custom Shipping delivery notes -->
+        <div class="space-y-1.5">
+          <label class="block font-display font-extrabold text-[9px] tracking-widest text-espresso/60 uppercase">
+            📍 ALAMAT PENGIRIMAN LENGKAP (UNTUK CHAT WHATSAPP)
+          </label>
+          <input
+            type="text"
+            id="cart-shipping-address"
+            placeholder="Contoh: Jl. Panglima Polim No. 15, Jakarta Kidul"
+            class="w-full bg-sand text-espresso text-xs px-4 py-3 rounded-xl border border-espresso/10 focus:outline-none focus:ring-1 focus:ring-terracotta"
+          />
+        </div>
+
+        <!-- Action grid checkout -->
+        <button id="whatsapp-checkout-btn" class="shine-btn-hover w-full py-4 bg-espresso hover:bg-terracotta text-sand font-display font-extrabold text-xs tracking-widest uppercase rounded-2xl shadow-xl transition-all duration-300 flex items-center justify-center space-x-2 cursor-pointer">
+          <span>PESAN SEKARANG VIA WHATSAPP</span>
+          <svg class="w-4 h-4 fill-current text-white" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.864-9.858.002-2.634-1.013-5.11-2.861-6.962-1.848-1.85-4.322-2.866-6.953-2.867-5.441 0-9.867 4.422-9.87 9.861-.001 1.638.486 3.24 1.411 4.673l-.993 3.626 3.71-.973zm11.164-6.852c-.302-.152-1.794-.885-2.048-.977-.253-.092-.437-.138-.621.138-.184.276-.713.885-.874 1.07-.16.183-.322.206-.624.054-.302-.152-1.275-.47-2.429-1.499-.898-.802-1.505-1.792-1.681-2.097-.177-.306-.019-.471.132-.622.136-.135.302-.35.453-.524.152-.174.202-.298.303-.497.101-.198.05-.373-.025-.525-.075-.152-.621-1.498-.851-2.052-.224-.54-.47-.464-.62-.472-.15-.008-.323-.009-.496-.009-.173 0-.455.065-.693.303-.238.238-.91.888-.91 2.164 0 1.276.928 2.507 1.058 2.682.13.174 1.825 2.788 4.417 3.905.617.266 1.098.423 1.472.542.62.197 1.184.169 1.63.102.497-.074 1.794-.733 2.048-1.442.253-.709.253-1.317.177-1.443-.076-.126-.276-.202-.578-.354z" />
+          </svg>
+        </button>
+
+        <button id="cart-clear-all-btn" class="w-full py-2 bg-transparent hover:bg-espresso/5 text-espresso/40 hover:text-rose-600 font-mono text-[10px] tracking-wider uppercase rounded-xl transition-all cursor-pointer">
+          Kosongkan Seluruh Keranjang Belanja
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- FAVORITES DRAWER PORTAL -->
+    <div id="favorites-drawer-overlay" class="fixed inset-0 bg-espresso/60 backdrop-blur-sm z-50 pointer-events-none opacity-0 transition-all duration-300" onclick="toggleFavoritesDrawer(false)"></div>
+
+    <div id="favorites-drawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-sand shadow-2xl z-50 flex flex-col justify-between overflow-hidden translate-x-full transition-all duration-300 ease-in-out">
+      
+      <!-- Drawer Header -->
+      <div class="p-3 sm:p-6 border-b border-espresso/10 flex justify-between items-center bg-sand-cream">
+        <div class="flex items-center space-x-2 sm:space-x-2.5 min-w-0 flex-1">
+          <div class="w-8 h-8 rounded-xl bg-terracotta flex items-center justify-center p-1.5 shadow-md shadow-terracotta/20 shrink-0 flex-none aspect-square">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-sand fill-current shrink-0 flex-none" viewBox="0 0 24 24">
+              <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.31a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <h2 class="font-display font-black text-[11px] min-[360px]:text-xs sm:text-lg text-espresso uppercase tracking-wide whitespace-nowrap">
+            Kopi Favorit
+          </h2>
+          <span id="favorites-drawer-count" class="text-[8px] sm:text-[10px] font-mono px-1.5 sm:px-2.5 py-0.5 sm:py-1 bg-terracotta/10 text-terracotta rounded-full font-black shrink-0 flex-none">
+            0 produk
+          </span>
+        </div>
+
+        <button onclick="toggleFavoritesDrawer(false)" class="p-1.5 sm:p-2.5 hover:bg-espresso/5 text-espresso rounded-xl transition-colors cursor-pointer shrink-0 ml-2" title="Tutup">
+          <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Favorites Drawer Content -->
+      <div id="favorites-drawer-list" class="flex-1 overflow-y-auto p-6 space-y-4 scrollbar-none bg-sand-cream">
+        <!-- Will be dynamically populated via renderFavoritesDrawerItems -->
+      </div>
+      
+      <!-- Drawer Footer -->
+      <div class="p-6 bg-sand border-t border-espresso/10 space-y-4">
+        <button onclick="toggleFavoritesDrawer(false); document.getElementById('products-section')?.scrollIntoView({behavior: 'smooth'})" class="w-full py-4 bg-espresso hover:bg-terracotta text-sand font-display font-extrabold text-xs tracking-widest uppercase rounded-2xl shadow-xl transition-all duration-300 text-center cursor-pointer block">
+          LIHAT SEMUA KATALOG PRODUK
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Core Dynamic Data & Operations Pipeline Script -->
+    <script type="text/javascript">
+      
+      // --- Currency and Formatting Engine ---
+      function formatRupiah(amount) {
+        let val = amount;
+        // fallback in case value is in old dollar scale
+        if (val < 1000) {
+          val = val * 10000;
+        }
+        return 'Rp ' + Math.round(val).toLocaleString('id-ID');
+      }
+
+      // --- Global Constants matching custom mock databases ---
+      const RECENT_PRODUCTS = [
+        {
+          id: 'b-01',
+          name: 'Honduras Geisha Microlot',
+          category: 'Biji Kopi',
+          type: 'bag',
+          bagStyle: 'pink',
+          price: 185000,
+          description: 'Aroma buah delima liar yang segar, keharuman bunga kompleks, dan tingkat kemanisan tebu murni yang bersih.'
+        },
+        {
+          id: 'b-02',
+          name: 'Ethiopia Yirgacheffe Anaerobic',
+          category: 'Biji Kopi',
+          type: 'bag',
+          bagStyle: 'white',
+          price: 198000,
+          description: 'Profil rasa natural anaerobik berkelas tinggi dengan lapisan rasa sirup blueberry, lilac, dan lemon curd yang segar.'
+        },
+        {
+          id: 'e-11',
+          name: 'Precision Glass Moka Pot',
+          category: 'Peralatan',
+          type: 'equipment',
+          image: 'moka',
+          price: 540000,
+          description: 'Teknologi kaca borosilikat elegan untuk memantau warna ekstraksi gas kopi dan kepekatan krema secara real-time.'
+        },
+        {
+          id: 'e-12',
+          name: 'Classic Brew French Press',
+          category: 'Peralatan',
+          type: 'equipment',
+          image: 'press',
+          price: 365000,
+          description: 'Saringan plunger micro-mesh baja tahan karat berkualitas tinggi untuk hasil seduh kopi padat bebas ampas.'
+        }
+      ];
+
+      const CATEGORY_PRODUCTS = {
+        'Aksesoris': [
+          {
+            id: 'acc-01',
+            name: 'Artisan Glass Server',
+            category: 'Aksesoris',
+            type: 'equipment',
+            image: 'cup',
+            price: 240000,
+            originalPrice: 299000,
+            badge: 'Hemat Rp 59rb',
+            description: 'Wadah saji kaca borosilikat kokoh yang dirancang khusus untuk meminimalkan penurunan suhu kopi saji Anda.'
+          },
+          {
+            id: 'acc-02',
+            name: 'Classic Extraction Moka',
+            category: 'Aksesoris',
+            type: 'equipment',
+            image: 'moka',
+            price: 490000,
+            originalPrice: 599000,
+            badge: 'Hemat Rp 109rb',
+            description: 'Teknologi moka pot induksi berlapis tembaga ala Italia untuk ekstraksi espresso bertekanan stabil.'
+          }
+        ],
+        'Biji Kopi': [
+          {
+            id: 'bean-01',
+            name: 'Colombia Geisha Barrel-aged',
+            category: 'Biji Kopi',
+            type: 'bag',
+            bagStyle: 'dark',
+            price: 224000,
+            originalPrice: 280000,
+            badge: 'Diskon 20%',
+            description: 'Sensasi rasa espresso sehalus sutra dengan fermentasi tong rum kayu ek berkeharuman cokelat hitam mewah.'
+          },
+          {
+            id: 'bean-02',
+            name: 'Honduras Washed Honey',
+            category: 'Biji Kopi',
+            type: 'bag',
+            bagStyle: 'pink',
+            price: 156000,
+            originalPrice: 195000,
+            badge: 'Promo Cocok',
+            description: 'Kopi organik tanaman ternaungi proses Honey sangrai kustom dengan cita rasa manis kacang kenari panggang dan anggur merah.'
+          }
+        ],
+        'Pakaian': [
+          {
+            id: 'app-01',
+            name: 'Specialty Canvas Lab Apron',
+            category: 'Pakaian',
+            type: 'other',
+            price: 320000,
+            originalPrice: 400000,
+            badge: 'Diskon 20%',
+            description: 'Bahan kanvas retro tahan air dengan tali kulit sapi asli yang dapat disesuaikan dan kantong barista serbaguna.'
+          }
+        ],
+        'Kopi Instan': [
+          {
+            id: 'ins-01',
+            name: 'Premium Ethiopia Single-Serve Cups',
+            category: 'Kopi Instan',
+            type: 'other',
+            price: 144000,
+            originalPrice: 180000,
+            badge: 'Hemat 20%',
+            description: 'Kristal bubuk beku berkualitas tinggi untuk menyajikan kualitas ekstraksi lemon segar segar dalam waktu 3 detik.'
+          }
+        ]
+      };
+
+      // --- Reactive Application Storage States ---
+      let isInitialized = false;
+      let cart = [];
+      let favorites = [];
+      let activeSpecialsTab = 'Aksesoris';
+      let waPhoneNumber = '+628123456789';
+
+      // --- Interactive Customizer States ---
+      let customizerState = {
+        origin: 'Honduras',
+        basePrice: 165000,
+        bagStyle: 'terracotta',
+        roastVal: '1', // 0-light, 1-medium, 2-dark
+        grindStyle: 'Biji Utuh'
+      };
+
+      // --- Audio Web Synth Engine (Completely Custom, No Files Needed!) ---
+      let audioCtx = null;
+      let isAmbientPlaying = false;
+      let coffeeBubblerInterval = null;
+      let cafeMusic = null; // HTML5 Audio instance for the background song
+
+      function startAmbientAudio() {
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          // Generate periodic procedural bubbling sound (gurgling cafe sounds)
+          coffeeBubblerInterval = setInterval(() => {
+            if (!isAmbientPlaying) return;
+            playBubbleSound();
+          }, 350);
+
+          // Play real royalty-free cafe acoustic/jazz track!
+          if (!cafeMusic) {
+            cafeMusic = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3');
+            cafeMusic.loop = true;
+          }
+          cafeMusic.volume = 0.35;
+          cafeMusic.play().catch(err => {
+            console.log('Audio autoplay prevented by browser permissions:', err);
+          });
+
+          isAmbientPlaying = true;
+          document.getElementById('ambient-pulse').classList.remove('hidden');
+          
+          const audIcon = document.getElementById('ambient-audio-icon');
+          if (audIcon) {
+            audIcon.innerHTML = `<span>🎶</span> <span>MENYALA</span>`;
+          }
+          const sdAudStatus = document.getElementById('sidebar-audio-status-icon');
+          if (sdAudStatus) {
+            sdAudStatus.innerHTML = `🎶 Musik Menyala`;
+          }
+          flyingToastNotification('🎵 Memutarkan Musik Cafe & Suasana Kopi!');
+        } catch (err) {
+          console.warn('AudioContext blocks:', err);
+        }
+      }
+
+      function stopAmbientAudio() {
+        isAmbientPlaying = false;
+        if (coffeeBubblerInterval) clearInterval(coffeeBubblerInterval);
+        
+        // Pause the background song
+        if (cafeMusic) {
+          cafeMusic.pause();
+        }
+
+        document.getElementById('ambient-pulse').classList.add('hidden');
+        
+        const audIcon = document.getElementById('ambient-audio-icon');
+        if (audIcon) {
+          audIcon.innerHTML = `<span>🎵</span> <span>MUSIK COFFEE</span>`;
+        }
+        const sdAudStatus = document.getElementById('sidebar-audio-status-icon');
+        if (sdAudStatus) {
+          sdAudStatus.innerHTML = `🎵 Play Cafe Music`;
+        }
+        flyingToastNotification('Suasana cafe diheningkan.');
+      }
+
+      function playBubbleSound() {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const freq = 120 + Math.random() * 240;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 2.5, audioCtx.currentTime + 0.15);
+
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.16);
+      }
+
+      // --- Local Storage Hooks ---
+      const STORAGE_CART_KEY = 'coffeo_std_cart';
+      const STORAGE_FAV_KEY = 'coffeo_std_favs';
+      const STORAGE_PHONE_KEY = 'coffeo_std_phone';
+
+      function initApp() {
+        if (isInitialized) return;
+        isInitialized = true;
+
+        // Load local Storage safely
+        try {
+          const savedCart = localStorage.getItem(STORAGE_CART_KEY);
+          if (savedCart) cart = JSON.parse(savedCart);
+
+          const savedFav = localStorage.getItem(STORAGE_FAV_KEY);
+          if (savedFav) favorites = JSON.parse(savedFav);
+
+          const savedPhone = localStorage.getItem(STORAGE_PHONE_KEY);
+          if (savedPhone) waPhoneNumber = savedPhone;
+        } catch (e) {
+          console.error('Local storage blocked', e);
+        }
+
+        // Setup base config inputs
+        const waPhoneInput = document.getElementById('wa-phone-input');
+        if (waPhoneInput) waPhoneInput.value = waPhoneNumber;
+
+        // Animate preloader bar & dismiss screen
+        const pBar = document.getElementById('preloader-bar');
+        const pStatus = document.getElementById('preloader-status');
+        if (pBar) {
+          setTimeout(() => {
+            pBar.style.width = '100%';
+            if (pStatus) pStatus.textContent = 'Menyedu Kesegaran...';
+          }, 150);
+        }
+
+        setTimeout(() => {
+          const preloader = document.getElementById('preloader');
+          if (preloader) {
+            preloader.classList.add('translate-y-[-100%]', 'opacity-0', 'pointer-events-none');
+          }
+          document.body.classList.remove('overflow-hidden');
+
+          // Smooth stagger element entrance slides
+          document.querySelectorAll('.init-animate').forEach((el, index) => {
+            setTimeout(() => {
+              el.classList.remove('opacity-0', 'translate-y-12');
+              el.classList.add('opacity-100', 'translate-y-0');
+            }, index * 120);
+          });
+        }, 1300);
+
+        // Start dynamic clock ticker
+        startDispatchClock();
+
+        // Render sections
+        renderRecentProducts();
+        renderSpecialsTabs();
+        renderSpecialsProductsGrid();
+        updateCustomizerPreview();
+
+        // Sync metrics
+        updateCartMetrics();
+        updateFavoritesBadge();
+
+        // Hook stationary events
+        bindCoreListeners();
+      }
+
+      // --- UI Renderer Vectors ---
+      function getCoffeeBagSVG(style, name) {
+        let bagColor = '#EAE2D5';
+        let labelColor = '#FCFAF5';
+        let textColor = '#1E110C';
+        let accentColor = '#BF6A4B';
+
+        if (style === 'pink' || style === 'terracotta') {
+          bagColor = '#F6DFD3';
+          labelColor = '#1E110C';
+          textColor = '#FCFAF5';
+          accentColor = '#BF6A4B';
+        } else if (style === 'brown') {
+          bagColor = '#3D251D';
+          labelColor = '#FCFAF5';
+          textColor = '#1E110C';
+          accentColor = '#C99E75';
+        } else if (style === 'dark') {
+          bagColor = '#1E110C';
+          labelColor = '#F9F4EB';
+          textColor = '#BF6A4B';
+          accentColor = '#FFFFFF';
+        } else if (style === 'gold') {
+          bagColor = '#F3ECE0';
+          labelColor = '#1E110C';
+          textColor = '#C99E75';
+          accentColor = '#BF6A4B';
+        }
+
+        return `
+          <svg viewBox="0 0 160 220" class="w-full h-full drop-shadow-xl hover:rotate-1 duration-300">
+            <ellipse cx="80" cy="205" rx="55" ry="9" fill="black" opacity="0.12" />
+            <path d="M40,25 L120,25 C132,25 138,30 135,45 L118,195 C116,202 110,205 100,205 L60,205 C50,205 44,202 42,195 L25,45 C22,30 28,25 40,25 Z" fill="${bagColor}" />
+            <path d="M40,25 L25,45" stroke="rgba(0,0,0,0.12)" stroke-width="2" />
+            <path d="M120,25 L135,45" stroke="rgba(0,0,0,0.12)" stroke-width="2" />
+            <path d="M25,45 L135,45" stroke="rgba(0,0,0,0.08)" stroke-width="1.5" />
+            <rect x="35" y="15" width="90" height="10" rx="3" fill="#1E110C" />
+            <line x1="45" y1="20" x2="115" y2="20" stroke="${accentColor}" stroke-dasharray="3 3" />
+            
+            <!-- Label Frame -->
+            <rect x="42" y="70" width="76" height="95" rx="8" fill="${labelColor}" stroke="${accentColor}" stroke-width="1.5" />
+            <circle cx="80" cy="90" r="10" fill="${textColor}" />
+            <path d="M78,90 Q80,84 82,90 Q84,96 82,90" stroke="${labelColor}" stroke-width="1" fill="none" />
+            <circle cx="80" cy="90" r="1.5" fill="${accentColor}" />
+            
+            <text x="80" y="115" font-family="'Space Grotesk', sans-serif" font-weight="900" font-size="7.5" text-anchor="middle" fill="${textColor}">COFFEO</text>
+            <text x="80" y="125" font-family="sans-serif" font-weight="700" font-size="5" tracking="0.5" text-anchor="middle" fill="${accentColor}" opacity="0.9">ON-DEMAND</text>
+            
+            <line x1="52" y1="135" x2="108" y2="135" stroke="${textColor}" opacity="0.15" />
+            <text x="80" y="146" font-family="sans-serif" font-size="5" font-weight="bold" text-anchor="middle" fill="${textColor}">${name.slice(0, 11)}..</text>
+            <text x="80" y="154" font-family="sans-serif" font-weight="600" font-size="4" text-anchor="middle" fill="${accentColor}">EST - 2026</text>
+          </svg>
+        `;
+      }
+
+      function getEquipmentSVG(type) {
+        let frameColor = '#EAE2D5';
+        let accessoryImg = '';
+
+        if (type === 'cup') {
+          return `
+            <svg viewBox="0 0 160 220" class="w-full h-full drop-shadow-md">
+              <ellipse cx="80" cy="180" rx="40" ry="6" fill="black" opacity="0.1" />
+              <path d="M45,85 L115,85 C115,85 110,175 80,175 C50,175 45,85 45,85 Z" fill="#F3ECE0" stroke="#1E110C" stroke-width="3" />
+              <path d="M50,95 L110,95" stroke="#1E110C" stroke-dasharray="2 2" />
+              <path d="M115,100 C135,100 135,145 115,145" fill="none" stroke="#1E110C" stroke-width="3.5" />
+              <path d="M65,70 Q70,60 65,50" fill="none" stroke="#BF6A4B" stroke-width="2" stroke-linecap="round" />
+              <path d="M80,65 Q85,55 80,45" fill="none" stroke="#BF6A4B" stroke-width="2" stroke-linecap="round" />
+              <circle cx="80" cy="130" r="12" fill="#1E110C" />
+              <text x="80" y="133" font-family="monospace" font-size="7" font-weight="bold" fill="#FCFAF5" text-anchor="middle">91°C</text>
+            </svg>
+          `;
+        }
+        
+        if (type === 'press') {
+          return `
+            <svg viewBox="0 0 160 220" class="w-full h-full drop-shadow-md">
+              <ellipse cx="80" cy="195" rx="35" ry="5" fill="black" opacity="0.1" />
+              <rect x="55" y="60" width="50" height="130" rx="3" fill="none" stroke="#1E110C" stroke-width="3.5" />
+              <rect x="58" y="65" width="44" height="120" rx="2" fill="#F9F4EB" opacity="0.8" />
+              <rect x="58" y="115" width="44" height="70" fill="#3D251D" opacity="0.9" />
+              <path d="M53,60 L45,55 L55,65 Z" fill="#1E110C" />
+              <line x1="80" y1="25" x2="80" y2="120" stroke="#1E110C" stroke-width="3" />
+              <circle cx="80" cy="22" r="8" fill="#C99E75" stroke="#1E110C" stroke-width="2" />
+              <rect x="58" y="112" width="44" height="6" fill="#1E110C" />
+              <path d="M105,75 L125,75 L125,160 L105,160" fill="none" stroke="#1E110C" stroke-width="3.5" stroke-linejoin="round" />
+            </svg>
+          `;
+        }
+
+        // moka pot default
+        return `
+          <svg viewBox="0 0 160 220" class="w-full h-full drop-shadow-lg">
+            <ellipse cx="80" cy="190" rx="42" ry="6" fill="black" opacity="0.12" />
+            <path d="M50,110 L110,110 L102,50 L58,50 Z" fill="#F3ECE0" stroke="#1E110C" stroke-width="3" stroke-linejoin="round" />
+            <path d="M54,50 Q80,42 106,50 Z" fill="#1E110C" />
+            <circle cx="80" cy="38" r="6" fill="#BF6A4B" stroke="#1E110C" stroke-width="1.5" />
+            <path d="M48,125 L112,125 L104,185 L56,185 Z" fill="#BF6A4B" stroke="#1E110C" stroke-width="3" stroke-linejoin="round" />
+            <rect x="50" y="110" width="60" height="15" rx="2" fill="#1E110C" />
+            <path d="M110,65 C135,70 135,130 110,135" fill="none" stroke="#1E110C" stroke-width="3.5" />
+            <path d="M50,65 L36,58 L46,80 Z" fill="#1E110C" stroke-width="1.5" />
+          </svg>
+        `;
+      }
+
+      function getOtherProductSVG(name) {
+        return `
+          <svg viewBox="0 0 160 220" class="w-full h-full drop-shadow-md">
+            <ellipse cx="80" cy="180" rx="40" ry="6" fill="black" opacity="0.1" />
+            <circle cx="80" cy="110" r="45" fill="#F6DFD3" />
+            <path d="M50,120 L110,120 C110,120 100,165 80,165 C60,165 50,120 50,120 Z" fill="#1E110C" />
+            <path d="M80,75 C95,75 95,100 80,105 C65,100 65,75 80,75 Z" fill="#BF6A4B" opacity="0.9" />
+            <text x="80" y="110" font-family="'Space Grotesk', sans-serif" font-weight="900" font-size="8" text-anchor="middle" fill="#FCFAF5">COFFEO</text>
+          </svg>
+        `;
+      }
+
+      // --- Customizer Interactive Controllers ---
+      function setCustomizerOrigin(origin, price, style, desc) {
+        customizerState.origin = origin;
+        customizerState.basePrice = price;
+        customizerState.bagStyle = style;
+        
+        // update dynamic model headers
+        document.getElementById('mockup-title').textContent = `KEMASAN SANGRAI ${origin.toUpperCase()}`;
+        document.getElementById('mockup-desc').textContent = desc;
+
+        // update dynamic selectors borders outline
+        document.querySelectorAll('.origin-btn').forEach(btn => {
+          btn.classList.add('border-espresso/10', 'bg-white');
+          btn.classList.remove('border-terracotta', 'bg-terracotta/5');
+        });
+
+        const activeId = `origin-${origin.toLowerCase()}-btn`;
+        const activeBtn = document.getElementById(activeId);
+        if (activeBtn) {
+          activeBtn.classList.remove('border-espresso/10', 'bg-white');
+          activeBtn.classList.add('border-terracotta', 'bg-terracotta/5');
+        }
+
+        updateCustomizerPreview();
+      }
+
+      function setCustomizerRoast(val) {
+        customizerState.roastVal = val;
+        let badgeText = 'Profil Sedang';
+        let speed = '208°C TERUKUR';
+
+        if (val === '0') {
+          badgeText = 'Roast Ringan (192°C)';
+          speed = '192°C BUAH SEGAR';
+        } else if (val === '2') {
+          badgeText = 'Roast Gelap (224°C)';
+          speed = '224°C PEKAT MANIS';
+        }
+
+        document.getElementById('roast-setting-badge').textContent = badgeText;
+        document.getElementById('mockup-roast-text').textContent = badgeText;
+
+        updateCustomizerPreview();
+      }
+
+      function setCustomizerGrind(label, idTag) {
+        customizerState.grindStyle = label;
+        document.getElementById('mockup-grind-text').textContent = label;
+
+        document.querySelectorAll('.grind-btn').forEach(btn => {
+          btn.classList.add('border-espresso/10', 'bg-white', 'text-espresso', 'font-bold');
+          btn.classList.remove('border-espresso', 'bg-espresso', 'text-sand', 'font-extrabold');
+        });
+
+        const activeId = `grind-${idTag}-btn`;
+        const activeBtn = document.getElementById(activeId);
+        if (activeBtn) {
+          activeBtn.classList.remove('border-espresso/10', 'bg-white', 'text-espresso', 'font-bold');
+          activeBtn.classList.add('border-espresso', 'bg-espresso', 'text-sand', 'font-extrabold');
+        }
+
+        updateCustomizerPreview();
+      }
+
+      function updateCustomizerPreview() {
+        const target = document.getElementById('dynamic-bag-svg');
+        if (!target) return;
+
+        // Generate dynamically themed bag vector layout inside customizer
+        target.innerHTML = getCoffeeBagSVG(customizerState.bagStyle, customizerState.origin);
+
+        // recalculate price based on roast complexity weight premium
+        let multiplier = 1.0;
+        if (customizerState.roastVal === '0') multiplier = 1.05; // Light roast requires slow profile monitoring
+        if (customizerState.roastVal === '2') multiplier = 0.95; // Bulk intense extraction
+
+        const finalPrice = customizerState.basePrice * multiplier;
+        document.getElementById('customizer-price').textContent = formatRupiah(finalPrice);
+      }
+
+      function addCustomBagToCart() {
+        let multiplier = 1.0;
+        if (customizerState.roastVal === '0') multiplier = 1.05;
+        if (customizerState.roastVal === '2') multiplier = 0.95;
+
+        const finalPrice = customizerState.basePrice * multiplier;
+        const roastLvl = customizerState.roastVal === '0' ? 'Roast Ringan' : (customizerState.roastVal === '2' ? 'Roast Gelap' : 'Roast Sedang');
+
+        // Manufacture a custom item matching structures
+        const customProduct = {
+          id: `custom-bag-${Date.now()}`,
+          name: `Custom ${customizerState.origin} (${roastLvl}, ${customizerState.grindStyle})`,
+          category: 'Kopi Kustom',
+          type: 'bag',
+          bagStyle: customizerState.bagStyle,
+          price: finalPrice,
+          description: `Biji kopi pilihan yang Anda kustomisasi: ${roastLvl}. Tingkat gilingan: ${customizerState.grindStyle}.`,
+        };
+
+        // Inject inside runtime basket state
+        cart.push({ product: customProduct, quantity: 1 });
+        localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+        
+        updateCartMetrics();
+        toggleCartDrawer(true);
+        flyingToastNotification(`Kustom ${customizerState.origin} berhasil dimasukkan ke keranjang!`);
+      }
+
+      // --- Dynamic Core UI Rendering Pipelines ---
+      function renderRecentProducts() {
+        const container = document.getElementById('recent-products-grid');
+        if (!container) return;
+
+        container.innerHTML = RECENT_PRODUCTS.map(product => {
+          const isLiked = favorites.includes(product.id);
+          let previewSVG = '';
+
+          if (product.type === 'bag') {
+            previewSVG = getCoffeeBagSVG(product.bagStyle, product.name);
+          } else if (product.type === 'equipment') {
+            previewSVG = getEquipmentSVG(product.image);
+          } else {
+            previewSVG = getOtherProductSVG(product.name);
+          }
+
+          return `
+            <!-- Product Card Body Container -->
+            <div class="group relative rounded-[2rem] bg-white border border-espresso/5 hover:border-espresso/15 p-5 flex flex-col justify-between transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 text-left">
+              
+              <!-- Frame container with light layout spacer -->
+              <div class="relative bg-sand-cream rounded-[1.5rem] p-4 flex items-center justify-center min-h-[220px]">
+                
+                <span class="absolute top-3 left-3 bg-espresso text-gold font-display font-bold text-[9px] px-2.5 py-1.5 rounded-md tracking-widest uppercase z-10">
+                  STOK BARU
+                </span>
+
+                <!-- Wishlist heart icon active states -->
+                <button onclick="toggleWishlistState('${product.id}')" class="absolute top-3 right-3 p-2 bg-white/90 hover:bg-white text-terracotta rounded-xl shadow-sm hover:scale-105 duration-200 cursor-pointer z-10" title="Tambah ke favorit">
+                  <svg class="w-4 h-4" fill="${isLiked ? '#BF6A4B' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.31a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </button>
+
+                <!-- Vector Representation preview -->
+                <div class="w-36 h-44 flex items-center justify-center">
+                  ${previewSVG}
+                </div>
+              </div>
+
+              <!-- Info rows -->
+              <div class="mt-5 space-y-3">
+                <div class="flex justify-between items-start gap-2">
+                  <div>
+                    <span class="text-[9px] font-mono font-bold uppercase text-terracotta tracking-wider">${product.category}</span>
+                    <h3 class="font-display font-extrabold text-base text-espresso leading-tight group-hover:text-terracotta duration-200 mt-1">
+                      ${product.name}
+                    </h3>
+                  </div>
+                  
+                  <span class="text-sm font-mono font-black text-espresso shrink-0">
+                    ${formatRupiah(product.price)}
+                  </span>
+                </div>
+
+                <p class="font-sans text-[11px] text-espresso/60 leading-relaxed line-clamp-2">
+                  ${product.description}
+                </p>
+
+                <!-- Action button -->
+                <button onclick="addProductToCartById('${product.id}')" class="w-full flex items-center justify-center space-x-2 py-4 px-6 bg-sand hover:bg-espresso border border-espresso/10 hover:border-transparent text-espresso hover:text-sand font-display font-extrabold text-[10px] tracking-wider uppercase rounded-xl transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer">
+                  <svg class="w-3.5 h-3.5" stroke="currentColor" viewBox="0 0 24 24" fill="none" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                  <span>TAMBAH KERANJANG</span>
+                </button>
+              </div>
+
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderSpecialsTabs() {
+        const container = document.getElementById('specials-tabs-container');
+        if (!container) return;
+
+        const categories = ['Aksesoris', 'Biji Kopi', 'Pakaian', 'Kopi Instan'];
+        
+        container.innerHTML = categories.map(cat => {
+          const isActive = cat === activeSpecialsTab;
+          return `
+            <button
+              onclick="changeSpecialsTab('${cat}')"
+              class="px-5 py-3 rounded-2xl font-display font-extrabold text-xs sm:text-sm uppercase tracking-widest transition-all duration-300 relative cursor-pointer active:scale-95 ${
+                isActive 
+                  ? 'bg-espresso text-sand font-black shadow-md' 
+                  : 'bg-transparent text-espresso/50 hover:text-espresso hover:bg-espresso/5'
+              }"
+            >
+              <span>${cat}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function changeSpecialsTab(cat) {
+        activeSpecialsTab = cat;
+        renderSpecialsTabs();
+
+        const grid = document.getElementById('specials-products-grid');
+        if (grid) {
+          grid.style.opacity = '0';
+          setTimeout(() => {
+            renderSpecialsProductsGrid();
+            grid.style.opacity = '1';
+          }, 150);
+        } else {
+          renderSpecialsProductsGrid();
+        }
+      }
+
+      function renderSpecialsProductsGrid() {
+        const container = document.getElementById('specials-products-grid');
+        if (!container) return;
+
+        const list = CATEGORY_PRODUCTS[activeSpecialsTab] || [];
+        
+        if (list.length === 0) {
+          container.innerHTML = `
+            <div class="col-span-full py-16 text-center space-y-2">
+              <span class="block text-xs font-mono text-espresso/45 uppercase">Tidak ada promo aktif untuk kategori ini</span>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = list.map(product => {
+          const isLiked = favorites.includes(product.id);
+          let previewSVG = '';
+
+          if (product.type === 'bag') {
+            previewSVG = getCoffeeBagSVG(product.bagStyle, product.name);
+          } else if (product.type === 'equipment') {
+            previewSVG = getEquipmentSVG(product.image);
+          } else {
+            previewSVG = getOtherProductSVG(product.name);
+          }
+
+          const originalPriceHtml = product.originalPrice 
+            ? `<span class="text-[10px] font-mono text-espresso/35 line-through">${formatRupiah(product.originalPrice)}</span>`
+            : '';
+
+          return `
+            <div class="group relative rounded-[2rem] bg-white border border-espresso/5 hover:border-espresso/15 p-5 flex flex-col justify-between transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 text-left">
+              
+              <div class="relative bg-sand-cream rounded-[1.5rem] p-4 flex items-center justify-center min-h-[220px]">
+                <span class="absolute top-3 left-3 bg-terracotta text-sand font-display font-bold text-[9px] px-2 py-0.5 rounded-md tracking-wider uppercase z-10">
+                  ${product.badge || 'PROMO'}
+                </span>
+
+                <button onclick="toggleWishlistState('${product.id}')" class="absolute top-3 right-3 p-2 bg-white/90 hover:bg-white text-terracotta rounded-xl shadow-sm hover:scale-105 duration-200 cursor-pointer z-10">
+                  <svg class="w-4 h-4" fill="${isLiked ? '#BF6A4B' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.31a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </button>
+
+                <div class="w-36 h-44 flex items-center justify-center">
+                  ${previewSVG}
+                </div>
+              </div>
+
+              <div class="mt-5 space-y-3">
+                <div class="flex justify-between items-start gap-2">
+                  <div>
+                    <span class="text-[9px] font-mono font-bold uppercase text-terracotta tracking-wider">${product.category}</span>
+                    <h3 class="font-display font-extrabold text-base text-espresso leading-tight group-hover:text-terracotta duration-200 mt-1">
+                      ${product.name}
+                    </h3>
+                  </div>
+                  
+                  <div class="flex flex-col items-end shrink-0">
+                    <span class="text-sm font-mono font-black text-espresso">
+                      ${formatRupiah(product.price)}
+                    </span>
+                    ${originalPriceHtml}
+                  </div>
+                </div>
+
+                <p class="font-sans text-[11px] text-espresso/60 leading-relaxed line-clamp-2">
+                  ${product.description}
+                </p>
+
+                <button onclick="addProductToCartById('${product.id}')" class="w-full flex items-center justify-center space-x-2 py-4 px-6 bg-sand hover:bg-espresso border border-espresso/10 hover:border-transparent text-espresso hover:text-sand font-display font-extrabold text-[10px] tracking-wider uppercase rounded-xl transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer">
+                  <svg class="w-3.5 h-3.5" stroke="currentColor" viewBox="0 0 24 24" fill="none" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                  <span>TAMBAH KERANJANG</span>
+                </button>
+              </div>
+
+            </div>
+          `;
+        }).join('');
+      }
+
+      // --- Business Logic States ---
+      function addProductToCartById(id) {
+        // search RECENT_PRODUCTS or specials list
+        let product = RECENT_PRODUCTS.find(p => p.id === id);
+        if (!product) {
+          for (const key in CATEGORY_PRODUCTS) {
+            const found = CATEGORY_PRODUCTS[key].find(p => p.id === id);
+            if (found) {
+              product = found;
+              break;
+            }
+          }
+        }
+
+        if (!product) return;
+
+        const existing = cart.find(item => item.product.id === id);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({ product, quantity: 1 });
+        }
+
+        localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+        updateCartMetrics();
+        flyingToastNotification(`"${product.name}" dimasukkan ke keranjang`);
+      }
+
+      function toggleFavoritesDrawer(open) {
+        const overlay = document.getElementById('favorites-drawer-overlay');
+        const drawer = document.getElementById('favorites-drawer');
+        if (!overlay || !drawer) return;
+
+        if (open) {
+          renderFavoritesDrawerItems();
+          drawer.classList.remove('translate-x-full');
+          overlay.classList.remove('opacity-0', 'pointer-events-none');
+          overlay.classList.add('opacity-100', 'pointer-events-auto');
+        } else {
+          drawer.classList.add('translate-x-full');
+          overlay.classList.remove('opacity-100', 'pointer-events-auto');
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+        }
+      }
+
+      function findProductById(id) {
+        let product = RECENT_PRODUCTS.find(p => p.id === id);
+        if (!product) {
+          for (const key in CATEGORY_PRODUCTS) {
+            const found = CATEGORY_PRODUCTS[key].find(p => p.id === id);
+            if (found) {
+              product = found;
+              break;
+            }
+          }
+        }
+        return product;
+      }
+
+      function renderFavoritesDrawerItems() {
+        const listContainer = document.getElementById('favorites-drawer-list');
+        const countBadge = document.getElementById('favorites-drawer-count');
+        if (!listContainer) return;
+
+        if (countBadge) {
+          countBadge.textContent = `${favorites.length} produk`;
+        }
+
+        if (favorites.length === 0) {
+          listContainer.innerHTML = `
+            <div class="flex flex-col items-center justify-center py-20 text-center space-y-4">
+              <div class="w-16 h-16 rounded-full bg-espresso/5 flex items-center justify-center text-espresso/30">
+                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.31a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-display font-black text-xs text-espresso uppercase tracking-wider">Belum Ada Kopi Favorit</p>
+                <p class="text-[10px] font-sans text-espresso/50 mt-1">Ketuk ikon hati pada produk kopi katalis untuk menyimpannya di sini.</p>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        listContainer.innerHTML = favorites.map(id => {
+          const product = findProductById(id);
+          if (!product) return '';
+
+          let preview = '';
+          if (product.type === 'bag') {
+            preview = getCoffeeBagSVG(product.bagStyle || 'bold_dark', product.name);
+          } else if (product.type === 'equipment') {
+            preview = getEquipmentSVG(product.image);
+          } else {
+            preview = getOtherProductSVG(product.name);
+          }
+
+          return `
+            <div class="flex items-center space-x-4 p-4 bg-sand rounded-2xl border border-espresso/5 text-left transition-all hover:border-terracotta/20">
+              <div class="w-14 h-16 bg-sand-cream rounded-xl p-1 shrink-0 flex items-center justify-center">
+                ${preview}
+              </div>
+
+              <div class="flex-1 space-y-1 min-w-0">
+                <h4 class="font-display font-extrabold text-xs text-espresso leading-tight line-clamp-1 uppercase">
+                  ${product.name}
+                </h4>
+                <p class="text-[9px] font-mono text-terracotta tracking-wider uppercase">
+                  ${product.origin || 'CUSTOM BLEND'}
+                </p>
+                <div class="flex items-center space-x-2">
+                  <span class="text-[11px] font-mono font-bold text-espresso">
+                    ${formatRupiah(product.price)}
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex flex-col space-y-1.5 shrink-0">
+                <button onclick="addProductToCartById('${product.id}')" class="p-2 sm:px-3 sm:py-2 bg-espresso hover:bg-terracotta text-sand rounded-xl transition-all duration-300 flex items-center justify-center space-x-1 cursor-pointer hover:scale-105" title="Tambah ke Keranjang">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                  </svg>
+                </button>
+                <button onclick="toggleWishlistState('${product.id}')" class="p-2 bg-white/10 hover:bg-rose-500 hover:text-white text-rose-500 rounded-xl transition-all duration-300 flex items-center justify-center cursor-pointer" title="Hapus dari Favorit">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function toggleWishlistState(id) {
+        const index = favorites.indexOf(id);
+        let loved = false;
+        if (index > -1) {
+          favorites.splice(index, 1);
+        } else {
+          favorites.push(id);
+          loved = true;
+        }
+
+        localStorage.setItem(STORAGE_FAV_KEY, JSON.stringify(favorites));
+        
+        updateFavoritesBadge();
+        renderRecentProducts();
+        renderSpecialsProductsGrid();
+
+        if (loved) {
+          toggleFavoritesDrawer(true);
+        } else {
+          renderFavoritesDrawerItems();
+        }
+
+        flyingToastNotification(loved ? 'Kopi favorit ditambahkan!' : 'Dihapus dari favorit');
+      }
+
+      function updateFavoritesBadge() {
+        const b = document.getElementById('favorites-badge');
+        if (b) {
+          const len = favorites.length;
+          if (len > 0) {
+            b.textContent = len;
+            b.style.opacity = '1';
+            b.style.transform = 'scale(1)';
+          } else {
+            b.style.opacity = '0';
+            b.style.transform = 'scale(0.7)';
+          }
+        }
+        renderFavoritesDrawerItems();
+      }
+
+      function updateCartMetrics() {
+        const total = cart.reduce((acc, curr) => acc + curr.quantity, 0);
+        
+        const badge = document.getElementById('cart-badge');
+        if (badge) {
+          if (total > 0) {
+            badge.textContent = total;
+            badge.style.opacity = '1';
+            badge.style.transform = 'scale(1)';
+          } else {
+            badge.style.opacity = '0';
+            badge.style.transform = 'scale(0.7)';
+          }
+        }
+
+        const countSpan = document.getElementById('cart-drawer-count');
+        if (countSpan) {
+          countSpan.textContent = `${total} produk`;
+        }
+
+        renderCartDrawerItems();
+      }
+
+      function renderCartDrawerItems() {
+        const scroller = document.getElementById('cart-items-scroller');
+        const footer = document.getElementById('cart-footer');
+        if (!scroller || !footer) return;
+
+        if (cart.length === 0) {
+          footer.classList.add('hidden');
+          scroller.innerHTML = `
+            <div class="h-full flex flex-col items-center justify-center py-24 text-center space-y-6">
+              <div class="w-20 h-20 rounded-full bg-espresso/5 flex items-center justify-center text-espresso/45 relative shadow-inner">
+                <!-- Shopping Bag icon -->
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.242H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                </svg>
+                <!-- Stylized mini cup badge -->
+                <div class="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-terracotta text-sand border-2 border-sand flex items-center justify-center text-xs shadow-md animate-bounce">
+                  ☕
+                </div>
+              </div>
+              <div class="space-y-2">
+                <span class="block font-display font-black text-sm text-espresso uppercase tracking-wider">Keranjang Anda Kosong</span>
+                <p class="text-xs text-espresso/50 leading-relaxed max-w-xs mx-auto">
+                  Racikan dan desain kemasan kopi kustom terbaik karya Anda sedang menanti. Jelajahi menu dan mulailah menyeduh!
+                </p>
+                <div class="pt-4">
+                  <button onclick="toggleCartDrawer(false)" class="px-6 py-3 bg-espresso hover:bg-terracotta text-sand font-display font-black text-xs tracking-widest uppercase rounded-xl transition-all duration-300 transform active:scale-95 cursor-pointer shadow-md hover:shadow-lg">
+                    Mulai Belanja
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        footer.classList.remove('hidden');
+        let subtotal = 0;
+
+        scroller.innerHTML = cart.map((item, index) => {
+          const cost = item.product.price * item.quantity;
+          subtotal += cost;
+
+          let preview = '';
+          if (item.product.type === 'bag') {
+            preview = getCoffeeBagSVG(item.product.bagStyle, item.product.name);
+          } else if (item.product.type === 'equipment') {
+            preview = getEquipmentSVG(item.product.image);
+          } else {
+            preview = getOtherProductSVG(item.product.name);
+          }
+
+          return `
+            <div class="flex items-center space-x-4 pb-4 border-b border-espresso/5 text-left">
+              <div class="w-14 h-16 bg-sand-cream rounded-xl p-1.5 shrink-0 flex items-center justify-center">
+                ${preview}
+              </div>
+
+              <div class="flex-1 space-y-1">
+                <h4 class="font-display font-extrabold text-xs text-espresso leading-tight line-clamp-1">
+                  ${item.product.name}
+                </h4>
+                <div class="flex items-center space-x-2">
+                  <span class="text-[10px] font-mono font-bold text-terracotta">${formatRupiah(item.product.price)}</span>
+                  <span class="text-[10px] font-mono text-espresso/45">Total: ${formatRupiah(cost)}</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-end space-y-2 shrink-0">
+                <div class="flex items-center bg-white border border-espresso/15 rounded-full p-1.5 shadow-inner">
+                  <button onclick="decrementDrawerQty(${index})" class="w-8 h-8 rounded-full hover:bg-espresso/5 text-espresso font-extrabold text-sm flex items-center justify-center cursor-pointer transition-colors active:scale-95">
+                    -
+                  </button>
+                  <span class="w-8 text-center font-mono text-xs font-bold text-espresso selection:bg-transparent">
+                    ${item.quantity}
+                  </span>
+                  <button onclick="incrementDrawerQty(${index})" class="w-8 h-8 rounded-full hover:bg-espresso/5 text-espresso font-extrabold text-sm flex items-center justify-center cursor-pointer transition-colors active:scale-95">
+                    +
+                  </button>
+                </div>
+
+                <button onclick="removeDrawerItem(${index})" class="mt-1 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-500 hover:text-rose-700 transition-all font-mono font-bold text-[9px] tracking-wider uppercase flex items-center justify-center space-x-1 cursor-pointer active:scale-95">
+                  <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                  <span>HAPUS</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const tax = subtotal * 0.1;
+        const grandTotal = subtotal + tax;
+
+        document.getElementById('invoice-subtotal').textContent = formatRupiah(subtotal);
+        document.getElementById('invoice-tax').textContent = formatRupiah(tax);
+        document.getElementById('invoice-total').textContent = formatRupiah(grandTotal);
+      }
+
+      function decrementDrawerQty(idx) {
+        if (cart[idx]) {
+          cart[idx].quantity -= 1;
+          if (cart[idx].quantity < 1) {
+            cart.splice(idx, 1);
+          }
+          localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+          updateCartMetrics();
+        }
+      }
+
+      function incrementDrawerQty(idx) {
+        if (cart[idx]) {
+          cart[idx].quantity += 1;
+          localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+          updateCartMetrics();
+        }
+      }
+
+      function removeDrawerItem(idx) {
+        if (cart[idx]) {
+          cart.splice(idx, 1);
+          localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+          updateCartMetrics();
+          flyingToastNotification('Produk berhasil dihapus!');
+        }
+      }
+
+      function toggleCartDrawer(open) {
+        const overlay = document.getElementById('cart-drawer-overlay');
+        const d = document.getElementById('cart-drawer');
+        if (!overlay || !d) return;
+
+        if (open) {
+          d.classList.remove('translate-x-full');
+          overlay.classList.remove('opacity-0', 'pointer-events-none');
+          overlay.classList.add('opacity-100', 'pointer-events-auto');
+        } else {
+          const addressInput = document.getElementById('cart-shipping-address');
+          if (addressInput) {
+            addressInput.classList.remove('border-rose-500');
+          }
+          d.classList.add('translate-x-full');
+          overlay.classList.remove('opacity-100', 'pointer-events-auto');
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+        }
+      }
+
+      // --- Instant feedback toast ticker ---
+      let toastTimer = null;
+      function flyingToastNotification(text) {
+        const toast = document.getElementById('toast-notice');
+        const label = document.getElementById('toast-text');
+        if (!toast || !label) return;
+
+        if (toastTimer) clearTimeout(toastTimer);
+
+        label.textContent = text.toUpperCase();
+        toast.classList.remove('opacity-0', 'translate-y-6', 'scale-95');
+        toast.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-6', 'scale-95');
+          toast.classList.remove('opacity-100', 'translate-y-0', 'scale-100');
+        }, 2200);
+      }
+
+      // --- WhatsApp formatted order parser dispatcher ---
+      function executeWhatsAppCheckout() {
+        if (cart.length === 0) {
+          flyingToastNotification('Silakan tambahkan produk ke keranjang terlebih dahulu!');
+          return;
+        }
+
+        const addressInput = document.getElementById('cart-shipping-address');
+        if (!addressInput || !addressInput.value.trim()) {
+          flyingToastNotification('⚠️ Harap isi alamat pengiriman terlebih dahulu!');
+          if (addressInput) {
+            addressInput.focus();
+            addressInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            addressInput.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+            setTimeout(() => {
+              addressInput.classList.remove('ring-2', 'ring-rose-200');
+            }, 3000);
+          }
+          return;
+        }
+
+        const deliveryAddress = addressInput.value.trim();
+
+        let subtotal = 0;
+        let invoiceList = '';
+
+        cart.forEach((item, index) => {
+          const cost = item.product.price * item.quantity;
+          subtotal += cost;
+          invoiceList += `🔥 *${item.product.name}* \n   ↳ Jumlah: ${item.quantity} | Total: ${formatRupiah(cost)}\n`;
+        });
+
+        const tax = subtotal * 0.1;
+        const total = subtotal + tax;
+
+        const dateStr = new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+
+        const message = `☕ *NOTA PEMESANAN CUSTOM COFFEO* ☕\n` +
+          `Tanggal diproses: ${dateStr}\n` +
+          `----------------------------------------\n\n` +
+          `${invoiceList}\n` +
+          `----------------------------------------\n` +
+          `💰 Subtotal: ${formatRupiah(subtotal)}\n` +
+          `✨ Pajak Sangrai (10%): ${formatRupiah(tax)}\n` +
+          `🚚 Pengiriman: LAYANAN EKSPREDI BEBAS BIAYA\n` +
+          `⭐ *TOTAL KESELURUHAN:* *${formatRupiah(total)}*\n\n` +
+          `📍 *Alamat Pengiriman:* \n"${deliveryAddress}"\n\n` +
+          `Tolong proses pesanan profil sangrai kopi segar saya ya! 🙏`;
+
+        const encoded = encodeURIComponent(message);
+        const cleanPhone = waPhoneNumber.replace(/\+/g, '').replace(/[^0-9]/g, '');
+        const url = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encoded}`;
+
+        window.open(url, '_blank');
+      }
+
+      // --- Static Event bindings ---
+      function bindCoreListeners() {
+        // Overlay dismiss drawer
+        document.getElementById('cart-drawer-overlay')?.addEventListener('click', () => toggleCartDrawer(false));
+        document.getElementById('cart-close-btn')?.addEventListener('click', () => toggleCartDrawer(false));
+        document.getElementById('cart-trigger-btn')?.addEventListener('click', () => toggleCartDrawer(true));
+
+        // Settings box toggler inside drawer
+        document.getElementById('cart-settings-btn')?.addEventListener('click', () => {
+          const p = document.getElementById('cart-config-panel');
+          if (p) p.classList.toggle('hidden');
+        });
+
+        // Track and save WA phone configs
+        document.getElementById('wa-phone-input')?.addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          if (val) {
+            waPhoneNumber = val;
+            localStorage.setItem(STORAGE_PHONE_KEY, waPhoneNumber);
+          }
+        });
+
+        // Empty cart CTA (atas & bawah)
+        const clearCartFn = () => {
+          if (confirm('Apakah Anda yakin ingin mengosongkan seluruh isi keranjang belanja Anda?')) {
+            cart = [];
+            localStorage.removeItem(STORAGE_CART_KEY);
+            updateCartMetrics();
+            flyingToastNotification('Keranjang belanja telah dikosongkan!');
+          }
+        };
+
+        document.getElementById('cart-clear-btn')?.addEventListener('click', clearCartFn);
+        document.getElementById('cart-clear-all-btn')?.addEventListener('click', clearCartFn);
+
+        // Smooth segment scrolls helper
+        document.querySelectorAll('[data-scroll]').forEach(el => {
+          el.addEventListener('click', (e) => {
+            const destId = e.currentTarget.getAttribute('data-scroll');
+            const target = document.getElementById(destId);
+            if (target) {
+              const navbarOffset = 100;
+              const elementPos = target.getBoundingClientRect().top + window.scrollY;
+              window.scrollTo({
+                top: elementPos - navbarOffset,
+                behavior: 'smooth'
+              });
+
+              // Close sidebar if active
+              toggleMobileSidebar(false);
+            }
+          });
+        });
+
+        // Mobile Sidebar controllers
+        function toggleMobileSidebar(open) {
+          const overlay = document.getElementById('mobile-sidebar-overlay');
+          const sidebar = document.getElementById('mobile-sidebar');
+          if (!overlay || !sidebar) return;
+
+          if (open) {
+            sidebar.classList.remove('translate-x-full', 'invisible');
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            overlay.classList.add('opacity-100', 'pointer-events-auto');
+          } else {
+            sidebar.classList.add('translate-x-full', 'invisible');
+            overlay.classList.remove('opacity-100', 'pointer-events-auto');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+          }
+        }
+
+        // Hamburger button clicked (true toggle support)
+        document.getElementById('mobile-menu-toggle')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const sidebar = document.getElementById('mobile-sidebar');
+          const isOpen = sidebar && !sidebar.classList.contains('translate-x-full');
+          toggleMobileSidebar(!isOpen);
+        });
+
+        // Close button inside sidebar
+        document.getElementById('mobile-sidebar-close')?.addEventListener('click', () => {
+          toggleMobileSidebar(false);
+        });
+
+        // Outside overlay clicked closes sidebar
+        document.getElementById('mobile-sidebar-overlay')?.addEventListener('click', () => {
+          toggleMobileSidebar(false);
+        });
+
+        // Brand logo scrolls back top
+        document.getElementById('nav-logo-btn')?.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Form subscription callback
+        const newsForm = document.getElementById('newsletter-form');
+        newsForm?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emailInput = document.getElementById('newsletter-email-input');
+          const email = emailInput?.value.trim();
+
+          if (email) {
+            const container = document.getElementById('newsletter-form-container');
+            if (container) {
+              container.innerHTML = `
+                <div class="p-6 bg-white rounded-3xl border border-terracotta/30 text-left space-y-3 shadow-md animate-fade-in text-espresso">
+                  <div class="flex items-center space-x-2 text-emerald-600">
+                    <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+                    </svg>
+                    <span class="font-display font-black text-xs tracking-wider uppercase">Berhasil Berlangganan!</span>
+                  </div>
+                  <p class="text-xs text-espresso/70">
+                    Kode kupon diskon 25% Anda telah berhasil dibuat. Silakan salin dan gunakan untuk pesanan Anda:
+                  </p>
+                  <div class="flex items-center justify-between bg-sand-cream rounded-xl px-4 py-2.5 border border-dashed border-terracotta">
+                    <span id="voucher-code" class="font-mono font-black text-xs tracking-wider select-all text-espresso">COFFEO25OFF</span>
+                    <button onclick="copyVoucherCoupon()" class="px-4 py-2 bg-terracotta text-sand font-display font-extrabold text-[10px] tracking-wider uppercase rounded-xl hover:bg-terracotta-hover transition-all duration-200 shadow-sm active:scale-95 cursor-pointer">
+                      Salin Kode
+                    </button>
+                  </div>
+                </div>
+              `;
+            }
+          }
+        });
+
+        // Checkout submit key trigger
+        document.getElementById('whatsapp-checkout-btn')?.addEventListener('click', executeWhatsAppCheckout);
+      }
+
+      function copyVoucherCoupon() {
+        navigator.clipboard.writeText('COFFEO25OFF');
+        flyingToastNotification('Coupon code COFFEO25OFF copied!');
+      }
+
+      // --- Interactive Quick Theme Swapper inside hero ---
+      function changeHeroMood(tag, name, benefit) {
+        document.getElementById('mood-label').textContent = name;
+        
+        // Update button active/inactive classes
+        const btnCoffee = document.getElementById('hero-btn-coffee');
+        const btnLatte = document.getElementById('hero-btn-latte');
+        const btnSack = document.getElementById('hero-btn-sack');
+
+        if (btnCoffee && btnLatte && btnSack) {
+          const btnMap = {
+            'coffee': btnCoffee,
+            'latte': btnLatte,
+            'sack': btnSack
+          };
+
+          Object.keys(btnMap).forEach(key => {
+            const btn = btnMap[key];
+            if (key === tag) {
+              // Active styling (Colored, robust - #1E110C espresso color)
+              btn.classList.remove('bg-sand-dark', 'text-espresso', 'shadow-sm', 'hover:bg-sand-dark/80', 'bg-terracotta');
+              btn.classList.add('bg-espresso', 'text-sand', 'shadow-md');
+            } else {
+              // Inactive styling (Light sand background)
+              btn.classList.add('bg-sand-dark', 'text-espresso', 'shadow-sm', 'hover:bg-sand-dark/80');
+              btn.classList.remove('bg-espresso', 'bg-terracotta', 'text-sand', 'shadow-md');
+            }
+          });
+        }
+        
+        let pathStr = './src/assets/images/coffeo_latte_art_1781670551211.jpg';
+        if (tag === 'coffee') {
+          pathStr = './src/assets/images/coffeo_hero_splash_1781670510110.jpg';
+        } else if (tag === 'sack') {
+          pathStr = './src/assets/images/coffeo_bean_sack_1781670532385.jpg';
+        }
+
+        const canv = document.getElementById('hero-canvas-image');
+        if (canv) {
+          canv.style.opacity = '0.3';
+          setTimeout(() => {
+            canv.src = pathStr;
+            canv.style.opacity = '1';
+          }, 200);
+        }
+
+        flyingToastNotification(`Loaded fresh ${name}: ${benefit}`);
+      }
+
+      // --- Live ticking batch clock simulator ---
+      function startDispatchClock() {
+        const timerSpan = document.getElementById('batch-timer');
+        if (!timerSpan) return;
+
+        let hours = 4;
+        let minutes = 46;
+        let seconds = 12;
+
+        setInterval(() => {
+          seconds--;
+          if (seconds < 0) {
+            seconds = 59;
+            minutes--;
+            if (minutes < 0) {
+              minutes = 59;
+              hours--;
+              if (hours < 0) {
+                hours = 12; // loop
+              }
+            }
+          }
+
+          const pad = (num) => num.toString().padStart(2, '0');
+          timerSpan.textContent = `${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+        }, 1000);
+      }
+
+      // --- Invoke ---
+      document.addEventListener('DOMContentLoaded', initApp);
+      // Fallback manual execution for hot Vite reloads
+      setTimeout(initApp, 100);
+
+    </script>
+  </body>
+</html>

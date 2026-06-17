@@ -1,0 +1,6 @@
+{
+  "name": "Coffeo",
+  "description": "An elegant online coffee shop template with integrated interactive cart and direct WhatsApp checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
